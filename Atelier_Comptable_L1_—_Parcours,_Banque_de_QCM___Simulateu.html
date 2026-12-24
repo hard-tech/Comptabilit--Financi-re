@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="charter">
+<title>Comptabilité Financière L1 Sorbonne (PCG 2025) — Entraînement &amp; QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #f7f4ec;
+  --surface-container-low: #fffdf8;
+  --surface-container: #ece5d4;
+  --surface-container-high: #e3dac4;
+  --on-surface: #1c1f26;
+  --on-surface-variant: #4f5360;
+  --outline: #b08d57;
+  --outline-variant: #d9cfb8;
+  --primary: #14213d;
+  --on-primary: #f7f4ec;
+  --primary-container: #e3e6ee;
+  --on-primary-container: #14213d;
+  --secondary: #2d5a4a;
+  --tertiary: #8a6a35;
+  --error: #9b2c2c;
+  --on-error: #f7f4ec;
+  --data-1: #14213d;
+  --data-2: #8a6a35;
+  --data-3: #2d5a4a;
+  --data-4: #5b7aa0;
+  --data-context: #c2bba9;
+  --font-headline: 'Libre Caslon Text', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+  --brass-rule: 2px solid var(--outline);
+  --hairline: 1px solid var(--outline-variant);
+  --leaf-underline: 0 1px 0 var(--outline-variant);
+
+  --positive: #2d5a4a;
+  --positive-bg: #ebf3ef;
+  --warning: #8a6a35;
+  --warning-bg: #f5eee0;
+  --error-bg: #f9ecec;
+  --navy-lede: #d4dbe8;
+  --brass-on-navy: #d9c091;
+  --primary-hover: #1e325c;
+  --focus: #14213d;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.title-band {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  border-bottom: 3px solid var(--outline);
+}
+.title-band-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+.kicker-navy {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-on-navy);
+  margin: 0 0 var(--space-xs);
+}
+.title-band h1 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--on-primary);
+}
+.title-band .lede {
+  color: var(--navy-lede);
+  margin: var(--space-xs) 0 0;
+  max-width: 68ch;
+  font-size: var(--body-size);
+}
+.header-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+.status-badge-navy {
+  border: 1px solid var(--outline);
+  color: var(--brass-on-navy);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--rounded);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-strip {
+  background: var(--surface-container-low);
+  border-bottom: var(--hairline);
+}
+.nav-strip-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.nav-btn {
+  background: transparent;
+  color: var(--on-surface-variant);
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.nav-btn:hover {
+  color: var(--primary);
+  background: var(--surface-container);
+}
+.nav-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--outline);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+.view-panel { display: none; }
+.view-panel.active { display: grid; gap: var(--space-lg); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-course {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.42fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.figure-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs);
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-surface);
+  margin: 0;
+}
+.figure-delta {
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+.figure-delta.good { color: var(--secondary); }
+.figure-delta.bad { color: var(--error); }
+
+.section-head {
+  border-top: var(--brass-rule);
+  padding-top: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.section-head h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--primary-container); }
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) { background: var(--error-bg); }
+.btn-sm { min-height: 36px; padding: 0 var(--space-sm); font-size: var(--label-size); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--outline);
+  color: var(--tertiary);
+  background: transparent;
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.tag-good { border-color: var(--secondary); color: var(--secondary); background: var(--positive-bg); }
+.tag-warn { border-color: var(--tertiary); color: var(--tertiary); background: var(--warning-bg); }
+.tag-bad { border-color: var(--error); color: var(--error); background: var(--error-bg); }
+.tag-navy { border-color: var(--primary); color: var(--primary); background: var(--primary-container); }
+
+.progress-track {
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.c2 { background: var(--data-2); }
+.progress-fill.c3 { background: var(--data-3); }
+.progress-fill.c4 { background: var(--data-4); }
+
+table.charter-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-sm) 0;
+}
+table.charter-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: var(--space-sm);
+  border-bottom: var(--brass-rule);
+}
+table.charter-table td {
+  padding: var(--space-sm);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+table.charter-table .num, table.charter-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.charter-table tr.total-row td {
+  border-top: var(--brass-rule);
+  font-weight: 700;
+  background: var(--surface-container);
+}
+
+.callout {
+  padding: var(--space-md);
+  border-left: 3px solid var(--outline);
+  background: var(--surface-container);
+  margin: var(--space-md) 0;
+}
+.callout.trap {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+.callout.rule {
+  border-left-color: var(--secondary);
+  background: var(--positive-bg);
+}
+.callout-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+.callout.trap .callout-title { color: var(--error); }
+.callout.rule .callout-title { color: var(--secondary); }
+
+.chapter-list {
+  display: grid;
+  gap: var(--space-xs);
+}
+.chapter-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 3px solid transparent;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--on-surface);
+}
+.chapter-item:hover { background: var(--surface-container); }
+.chapter-item.active {
+  background: var(--primary-container);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.field-control {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  color: var(--on-surface);
+}
+select.field-control { padding-right: var(--space-xl); }
+.field-control:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.q-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.q-pill {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 var(--space-xs);
+  border: var(--hairline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: var(--label-size);
+}
+.q-pill:hover { background: var(--surface-container); }
+.q-pill.current { border: 2px solid var(--primary); background: var(--primary-container); }
+.q-pill.done-ok { background: var(--positive-bg); border-color: var(--secondary); color: var(--secondary); }
+.q-pill.done-ko { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+.q-pill.answered { background: var(--surface-container-high); border-color: var(--primary); }
+.q-pill.flagged { border-bottom: 3px solid var(--error); }
+
+.option-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.option-label:hover { background: var(--surface-container); }
+.option-label input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.option-label.opt-ok { background: var(--positive-bg); border-color: var(--secondary); }
+.option-label.opt-ko { background: var(--error-bg); border-color: var(--error); }
+.option-label.opt-missed { background: var(--warning-bg); border-color: var(--tertiary); }
+
+.prop-breakdown {
+  display: grid;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.prop-row {
+  padding: var(--space-xs) var(--space-sm);
+  border-left: 3px solid var(--outline-variant);
+  background: var(--background);
+  font-size: var(--body-size);
+}
+.prop-row.is-true { border-left-color: var(--secondary); }
+.prop-row.is-false { border-left-color: var(--error); }
+
+.journal-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: var(--space-sm);
+  align-items: end;
+  margin-bottom: var(--space-sm);
+}
+
+.flashcard-stage {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-xl) var(--space-lg);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.flashcard-q {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  margin: 0;
+}
+.flashcard-a {
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+  color: var(--on-surface);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.prose { max-width: 68ch; }
+.prose h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: var(--space-lg) 0 var(--space-xs);
+  color: var(--primary);
+}
+.prose ul, .prose ol { padding-left: var(--space-lg); margin: var(--space-xs) 0 var(--space-md); }
+.prose li { margin-bottom: var(--space-xs); }
+
+.formula-box {
+  background: var(--surface-container);
+  border: var(--hairline);
+  padding: var(--space-sm) var(--space-md);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  margin: var(--space-sm) 0;
+}
+
+.timer-readout {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--primary);
+}
+.timer-readout.urgent { color: var(--error); }
+
+details.audit-box {
+  background: var(--surface-container);
+  border-top: var(--brass-rule);
+  padding: var(--space-sm) var(--space-md);
+}
+details.audit-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .two-col, .split-course { grid-template-columns: 1fr; }
+  .journal-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); }
+  .title-band { padding: var(--space-md); }
+  .nav-strip-inner { padding: 0 var(--space-sm); }
+  .header-status { align-items: flex-start; }
+  .journal-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="title-band">
+  <div class="title-band-inner">
+    <div>
+      <p class="kicker-navy">Université Paris 1 · L1 Gestion · Réforme PCG 2025 (Règlement ANC 2022-06)</p>
+      <h1>Comptabilité financière — Cours, Cas pratiques &amp; Simulateur de Partiel</h1>
+      <p class="lede">Apprentissage progressif, écritures au journal, banque QCM fidèle aux annales et épreuve blanche 1 h 30 (30 questions, barème tout-ou-rien).</p>
+    </div>
+    <div class="header-status">
+      <span class="status-badge-navy" id="header-progress-badge">Progression : 0 %</span>
+      <span class="status-badge-navy" id="header-exam-badge">Partiel blanc : -- / 20</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip" aria-label="Espaces d'entraînement">
+  <div class="nav-strip-inner">
+    <button type="button" class="nav-btn active" id="tab-dashboard" onclick="switchView('dashboard')">Tableau de bord</button>
+    <button type="button" class="nav-btn" id="tab-cours" onclick="switchView('cours')">Cours &amp; Fiches</button>
+    <button type="button" class="nav-btn" id="tab-exercices" onclick="switchView('exercices')">Exercices &amp; Cas</button>
+    <button type="button" class="nav-btn" id="tab-qcm" onclick="switchView('qcm')">Banque QCM</button>
+    <button type="button" class="nav-btn" id="tab-partiel" onclick="switchView('partiel')">Simulateur Partiel</button>
+    <button type="button" class="nav-btn" id="tab-erreurs" onclick="switchView('erreurs')">Erreurs &amp; Flashcards</button>
+  </div>
+</nav>
+
+<main class="page-grid">
+
+  <!-- VUE 1 : TABLEAU DE BORD -->
+  <section id="view-dashboard" class="view-panel active">
+    <div class="card-grid">
+      <article class="figure-card">
+        <p class="figure-label">Chapitres maîtrisés</p>
+        <p class="figure-value" id="kpi-chapters">0 / 10</p>
+        <p class="figure-delta" id="kpi-chapters-sub">4 parties au programme PCG 2025</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Banque QCM (Tout-ou-rien)</p>
+        <p class="figure-value" id="kpi-qcm">0 / 36</p>
+        <p class="figure-delta" id="kpi-qcm-sub">Aucune question tentée pour l'instant</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Dernier Partiel Blanc</p>
+        <p class="figure-value" id="kpi-exam">-- / 20</p>
+        <p class="figure-delta" id="kpi-exam-sub">Épreuve 1 h 30 · 30 questions (10+10+10)</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">File d'erreurs actives</p>
+        <p class="figure-value" id="kpi-errors">0</p>
+        <p class="figure-delta" id="kpi-errors-sub">Zéro erreur enregistrée</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <div class="figure-card">
+        <div class="section-head">
+          <h2>Maîtrise par thème du partiel</h2>
+          <span class="section-kicker">Répartition 10 + 10 + 10</span>
+        </div>
+        <div id="dashboard-themes-bars"></div>
+        <div class="row-actions" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="startQuickSeries('all', 10)">Série mixte (10 QCM)</button>
+          <button type="button" class="btn btn-secondary" onclick="switchView('partiel')">Lancer un Partiel Blanc</button>
+          <button type="button" class="btn btn-secondary" onclick="switchView('exercices')">Atelier Écritures</button>
+        </div>
+      </div>
+
+      <aside class="figure-card">
+        <div class="section-head">
+          <h2>Règles officielles du partiel</h2>
+          <span class="section-kicker">Sorbonne L1</span>
+        </div>
+        <ul style="padding-left: var(--space-md); margin: var(--space-sm) 0;">
+          <li><strong>Durée :</strong> 1 h 30 (30 questions indépendantes).</li>
+          <li><strong>Thèmes :</strong> 10 Écritures courantes · 10 Inventaire · 10 Analyse financière &amp; IFRS.</li>
+          <li><strong>Barème tout-ou-rien :</strong> 1 à 5 réponses exactes par question. Une seule omission ou proposition fausse = <strong>0 point</strong> (aucun point négatif).</li>
+          <li><strong>Conditions :</strong> Sans calculatrice, sans PCG, sans document.</li>
+        </ul>
+        <div class="section-head" style="margin-top: var(--space-md);">
+          <h2>Historique &amp; Sauvegarde</h2>
+        </div>
+        <div id="exam-history-box" style="margin: var(--space-sm) 0;"></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressCsv()">Exporter CSV</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all" onclick="resetAllProgress(this)">Réinitialiser mes données</button>
+        </div>
+        <p id="dashboard-msg" class="figure-delta" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VUE 2 : COURS & FICHES -->
+  <section id="view-cours" class="view-panel">
+    <div class="section-head">
+      <h2>Cours complets &amp; Fiches de révision (PCG 2025)</h2>
+      <span class="section-kicker" id="course-progress-label">0 / 10 validés</span>
+    </div>
+    <div class="split-course">
+      <aside>
+        <div class="chapter-list" id="chapter-nav-list"></div>
+      </aside>
+      <article class="figure-card" id="chapter-content-card"></article>
+    </div>
+  </section>
+
+  <!-- VUE 3 : EXERCICES & CAS PRATIQUES -->
+  <section id="view-exercices" class="view-panel">
+    <div class="section-head">
+      <h2>Exercices progressifs, Cas Alpha &amp; Calcul mental</h2>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="ex-mode-journal" onclick="setExerciseMode('journal')">1. Phrase → Écriture</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ex-mode-cas" onclick="setExerciseMode('cas')">2. Cas Alpha (Séance 4)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ex-mode-emprunt" onclick="setExerciseMode('emprunt')">3. Comparateur Financements</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ex-mode-calcul" onclick="setExerciseMode('calcul')">4. Calcul mental sans calculatrice</button>
+      </div>
+    </div>
+
+    <!-- Sous-vue 3.1 : Atelier Phrase -> Écriture -->
+    <div id="ex-panel-journal" class="figure-card">
+      <div class="row-actions" style="justify-content: space-between; margin-bottom: var(--space-md);">
+        <div>
+          <span class="tag tag-navy" id="jex-level-tag">Niveau 1</span>
+          <span class="tag" id="jex-counter-tag">Exercice 1 / 8</span>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="prevJournalEx()">Précédent</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="generateJournalVariant()">Nouvelle variante chiffrée</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="nextJournalEx()">Suivant</button>
+        </div>
+      </div>
+      <h3 id="jex-title" style="font-family: var(--font-headline); margin: 0 0 var(--space-xs);"></h3>
+      <p id="jex-prompt" class="prose" style="margin: 0 0 var(--space-md);"></p>
+
+      <div id="jex-lines-container"></div>
+      <div class="row-actions" style="margin-top: var(--space-sm);">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addJournalLine()">+ Ajouter une ligne</button>
+        <button type="button" class="btn btn-primary" onclick="checkJournalEx()">Vérifier mon écriture</button>
+        <button type="button" class="btn btn-secondary" onclick="revealJournalEx()">Voir le corrigé</button>
+      </div>
+      <div id="jex-feedback" style="margin-top: var(--space-md);"></div>
+    </div>
+
+    <!-- Sous-vue 3.2 : Cas Alpha (Séance 4) -->
+    <div id="ex-panel-cas" class="figure-card" style="display: none;">
+      <h3 style="font-family: var(--font-headline); margin-top: 0;">Cas de synthèse — Société Alpha (12 opérations de janvier, Séance 4)</h3>
+      <p class="prose">Révisez l'ensemble des écritures courantes réalistes (devis, remises sur facture vs avoirs hors facture, frais bancaires, immobilisation, affacturage, paie et charges sociales). Essayez mentalement d'identifier comptes, sens et montants avant d'ouvrir chaque corrigé.</p>
+      <div id="cas-alpha-list"></div>
+    </div>
+
+    <!-- Sous-vue 3.3 : Comparateur 4 Modes de financement -->
+    <div id="ex-panel-emprunt" class="figure-card" style="display: none;">
+      <h3 style="font-family: var(--font-headline); margin-top: 0;">Comparateur interactif — Emprunts &amp; Crédit-bail (Cas Alpha Q13)</h3>
+      <div class="filter-bar" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="loan-amount">Capital financé (€)</label>
+          <input type="number" id="loan-amount" class="field-control" value="150000" min="1000" step="1000" oninput="renderLoanComparison()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loan-rate">Taux annuel (%)</label>
+          <input type="number" id="loan-rate" class="field-control" value="6" min="0.5" max="20" step="0.5" oninput="renderLoanComparison()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loan-years">Durée (années)</label>
+          <input type="number" id="loan-years" class="field-control" value="5" min="2" max="10" step="1" oninput="renderLoanComparison()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loan-lease">Redevance crédit-bail HT/an (€)</label>
+          <input type="number" id="loan-lease" class="field-control" value="33593.83" min="0" step="100" oninput="renderLoanComparison()">
+        </div>
+      </div>
+      <div id="loan-comparison-output"></div>
+    </div>
+
+    <!-- Sous-vue 3.4 : Calcul mental sans calculatrice -->
+    <div id="ex-panel-calcul" class="figure-card" style="display: none;">
+      <h3 style="font-family: var(--font-headline); margin-top: 0;">Entraînement Calcul Mental (Conditions sans calculatrice)</h3>
+      <div class="row-actions" style="margin-bottom: var(--space-md);">
+        <select id="calc-topic" class="field-control" aria-label="Type de calcul mental" onchange="newMentalCalc()">
+          <option value="all">Tous types de calculs</option>
+          <option value="tva">HT ↔ TTC (TVA 20 %)</option>
+          <option value="amort">Amortissement linéaire / dégressif</option>
+          <option value="stock">Variation de stocks (SI / SF)</option>
+          <option value="bfr">FRNG, BFR &amp; Trésorerie nette</option>
+        </select>
+        <button type="button" class="btn btn-secondary" onclick="newMentalCalc()">Nouveau calcul</button>
+      </div>
+      <div id="mental-calc-stage"></div>
+    </div>
+  </section>
+
+  <!-- VUE 4 : BANQUE QCM -->
+  <section id="view-qcm" class="view-panel">
+    <div class="section-head">
+      <h2>Banque QCM — Intégration fidèle &amp; Séries ciblées</h2>
+      <span class="section-kicker" id="qcm-pool-count">36 questions disponibles</span>
+    </div>
+
+    <details class="audit-box">
+      <summary>Note de transparence et d'audit sur les sources QCM intégrées</summary>
+      <div class="prose" style="margin-top: var(--space-sm);">
+        <ul>
+          <li><strong>Fidélité aux extraits :</strong> Toutes les questions complètes et partielles de <em>Banque_QCM_Comptabilite_Financiere.docx</em>, <em>QCM Compta annale 2026</em> et <em>QCM Compta inventaire annale 2026</em> présentes dans le corpus sont intégrées avec leurs énoncés, propositions et explications d'origine.</li>
+          <li><strong>Signalement des extraits tronqués :</strong> Lorsque le fichier d'extraits fourni coupait le début d'un énoncé (ex. <code>[cp-T1-015]</code>, amortissement dégressif, linéaire ou stocks produits finis), l'énoncé manquant a été reconstitué strictement à partir des chiffres exacts de la correction officielle et explicitement badgé <em>« Extrait partiel source — énoncé reconstitué »</em>.</li>
+          <li><strong>Vigilance PCG 2025 :</strong> Les anciens partiels antérieurs à 2025 classaient les cessions d'immobilisations en résultat exceptionnel ; conformément au règlement ANC 2022-06 (PCG 2025) enseigné à la Sorbonne, toutes les questions de cette plateforme intègrent les comptes <code>757</code> et <code>657</code> en <strong>résultat d'exploitation</strong>.</li>
+          <li><strong>Questions complémentaires :</strong> Les questions badgées <em>« Entraînement Cours &amp; TD »</em> complètent la banque pour garantir 12 questions par thème et permettre des examens blancs complets de 30 questions.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="filter-bar">
+      <div class="field-group">
+        <label class="field-label" for="filter-theme">Thème / Chapitre</label>
+        <select id="filter-theme" class="field-control" onchange="applyQcmFilters()">
+          <option value="all">Tous les thèmes (36)</option>
+          <option value="T1">Thème 1 — Écritures courantes (12)</option>
+          <option value="T2">Thème 2 — Opérations d'inventaire (12)</option>
+          <option value="T3">Thème 3 — Analyse financière (6)</option>
+          <option value="T4">Thème 4 — Normes IFRS &amp; évaluation (6)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="filter-source">Origine</label>
+        <select id="filter-source" class="field-control" onchange="applyQcmFilters()">
+          <option value="all">Toutes origines</option>
+          <option value="Banque_QCM">Banque_QCM (source)</option>
+          <option value="Annale 2026">Annales 2025–2026</option>
+          <option value="Cours & TD">Entraînement Cours &amp; TD</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="filter-status">Statut</label>
+        <select id="filter-status" class="field-control" onchange="applyQcmFilters()">
+          <option value="all">Toutes</option>
+          <option value="unseen">Non tentées</option>
+          <option value="failed">Ratées uniquement</option>
+          <option value="passed">Réussies uniquement</option>
+        </select>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" onclick="shuffleCurrentQcmList()">Tirer une série aléatoire (10)</button>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="q-nav-grid" id="qcm-nav-pills"></div>
+      <div id="qcm-active-stage" style="margin-top: var(--space-md);"></div>
+    </div>
+  </section>
+
+  <!-- VUE 5 : SIMULATEUR PARTIEL -->
+  <section id="view-partiel" class="view-panel">
+    <div class="section-head">
+      <h2>Simulateur d'Examen Blanc — 1 h 30 · 30 Questions</h2>
+      <div class="row-actions">
+        <span class="timer-readout" id="exam-timer">90:00</span>
+      </div>
+    </div>
+
+    <div id="exam-intro-card" class="figure-card">
+      <h3 style="font-family: var(--font-headline); margin-top: 0;">Conditions réelles du partiel L1 Gestion</h3>
+      <p class="prose">Cette épreuve tire automatiquement <strong>30 questions indépendantes</strong> : 10 en Écritures courantes, 10 en Opérations d'inventaire et 10 en Initiation financière &amp; Normes IFRS. Pendant l'épreuve, aucun corrigé ni rappel de cours n'est accessible. Chaque question vaut 1/30 selon le barème strict <strong>tout-ou-rien</strong>.</p>
+      <div class="row-actions" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn-primary" onclick="startMockExam()">Démarrer le partiel blanc (90 min)</button>
+      </div>
+    </div>
+
+    <div id="exam-running-card" class="figure-card" style="display: none;">
+      <div class="row-actions" style="justify-content: space-between; margin-bottom: var(--space-md);">
+        <span class="tag tag-navy" id="exam-theme-label">Thème 1</span>
+        <div class="row-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="exam-flag-btn" onclick="toggleExamFlag()">Marquer à revoir</button>
+          <button type="button" class="btn btn-danger btn-sm" id="exam-submit-btn" onclick="submitMockExam(this)">Terminer et corriger l'épreuve</button>
+        </div>
+      </div>
+      <div class="q-nav-grid" id="exam-nav-pills"></div>
+      <div id="exam-question-stage" style="margin-top: var(--space-md);"></div>
+    </div>
+
+    <div id="exam-results-card" class="figure-card" style="display: none;"></div>
+  </section>
+
+  <!-- VUE 6 : ERREURS & FLASHCARDS -->
+  <section id="view-erreurs" class="view-panel">
+    <div class="two-col">
+      <div class="figure-card">
+        <div class="section-head">
+          <h2>Carnet d'erreurs</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-retry-errors" onclick="startErrorRetrySeries()">Refaire mes erreurs</button>
+        </div>
+        <div id="error-log-container" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <div class="figure-card">
+        <div class="section-head">
+          <h2>Flashcards PCG 2025 &amp; Formules</h2>
+          <span class="section-kicker" id="fc-counter">Carte 1 / 20</span>
+        </div>
+        <div class="row-actions" style="margin: var(--space-sm) 0;">
+          <select id="fc-filter" class="field-control" aria-label="Filtrer les flashcards" onchange="resetFlashcardDeck()">
+            <option value="all">Toutes les cartes (20)</option>
+            <option value="hard">À revoir en priorité</option>
+            <option value="comptes">Numéros de comptes PCG</option>
+            <option value="regles">Règles &amp; Formules</option>
+          </select>
+        </div>
+        <div id="flashcard-container"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// ==================== DONNÉES DU PROGRAMME (SOURCES L1 SORBONNE PCG 2025) ====================
+const CHAPTERS = [
+  {
+    id: `ch1`,
+    part: `Partie I — Fondements & Opérations courantes`,
+    theme: `T1`,
+    title: `1. Logique comptable, Partie double & Chemin comptable`,
+    summary: `Distinction bilan / compte de résultat, classes 1 à 7 (PCG 2025) et chemin comptable jusqu'à la balance.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Flux irréversibles vs éléments durables</h3>
+        <ul>
+          <li><strong>Le Bilan (« photo » du patrimoine) :</strong> À gauche l'<strong>Actif</strong> (emplois : ce que l'entreprise possède), à droite le <strong>Passif</strong> (ressources : capitaux propres et dettes). Toujours : <strong>Actif = Passif</strong>.</li>
+          <li><strong>Le Compte de résultat (« film » de l'activité) :</strong> Opérations irréversibles entre deux bilans. <strong>Charges</strong> (emplois définitivement consommés) vs <strong>Produits</strong> (ressources définitivement acquises). <strong>Résultat = Produits − Charges</strong>.</li>
+          <li><strong>Centralisation du résultat :</strong> Le résultat calculé au compte de résultat est reporté au passif du bilan (compte 120/129), assurant l'équilibre permanent.</li>
+        </ul>
+        <h3>2. Les 7 classes du PCG (Réforme 2025)</h3>
+        <table class="charter-table">
+          <thead><tr><th>Classe</th><th>Nature</th><th>État financier</th><th>Sens habituel</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Capitaux permanents (capital, réserves, résultat, emprunts)</td><td>Bilan (Passif)</td><td>Crédit</td></tr>
+            <tr><td><strong>2</strong></td><td>Immobilisations (corporelles, incorporelles, financières)</td><td>Bilan (Actif)</td><td>Débit</td></tr>
+            <tr><td><strong>3</strong></td><td>Stocks et en-cours</td><td>Bilan (Actif)</td><td>Débit</td></tr>
+            <tr><td><strong>4</strong></td><td>Comptes de tiers (411 Clients, 401 Fournisseurs, 445 État TVA)</td><td>Bilan (Actif/Passif)</td><td>Débit (créance) / Crédit (dette)</td></tr>
+            <tr><td><strong>5</strong></td><td>Comptes financiers (512 Banque, 50 VMP, découverts)</td><td>Bilan (Actif/Passif)</td><td>Débit (dispo.) / Crédit (CBC)</td></tr>
+            <tr><td><strong>6</strong></td><td>Charges (607 Achats, 641 Salaires, 681 Dotations)</td><td>Compte de résultat</td><td>Débit</td></tr>
+            <tr><td><strong>7</strong></td><td>Produits (707 Ventes, 713 Prod. stockée, 781 Reprises)</td><td>Compte de résultat</td><td>Crédit</td></tr>
+          </tbody>
+        </table>
+        <div class="callout rule"><p class="callout-title">Règle des chiffres en 2e position (PCG)</p>Un <strong>6 en 2e position</strong> désigne une opération financière (ex. <code>66</code> charges financières, <code>76</code> produits financiers). Un <strong>8 ou 9 en 2e position</strong> inverse le sens habituel du compte (ex. <code>28</code> amortissements, <code>29/39/49/59</code> dépréciations, <code>609/709</code> RRR obtenus/accordés).</div>
+        <h3>3. Le chemin comptable &amp; la Balance (Règle SMS)</h3>
+        <p>Pièce justificative → <strong>Journal</strong> (chronologique) → <strong>Grand-livre</strong> (par compte) → <strong>Balance</strong> → <strong>États financiers</strong> (ex. Cabasse 2022, SNCF Réseau 2025 : Total Actif = Total Passif = 108 713 M€, Résultat = 504 M€).</p>
+        <div class="formula-box">Solde d'ouverture + Mouvements de la période = Solde de clôture &nbsp;|&nbsp; Convention informatique : Débit (+) / Crédit (−)</div>
+      </div>`
+  },
+  {
+    id: `ch2`,
+    part: `Partie I — Fondements & Opérations courantes`,
+    theme: `T1`,
+    title: `2. Principes comptables, Structure des états & TVA`,
+    summary: `Image fidèle, comparabilité, spécialisation des exercices, prudence et mécanique de la TVA.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Les principes comptables (PCG)</h3>
+        <ul>
+          <li><strong>Image fidèle (Art. 121-1) :</strong> Donner à voir la réalité de l'entreprise pour permettre la prise de décision sans induire en erreur.</li>
+          <li><strong>Comparabilité &amp; Continuité d'activité (Art. 121-2) :</strong> Permettre les comparaisons dans le temps et entre entreprises ; l'entité est présumée poursuivre son exploitation.</li>
+          <li><strong>Spécialisation (indépendance) des exercices :</strong> Rattacher chaque charge et chaque produit à l'exercice au cours duquel le bien est livré ou le service exécuté.</li>
+          <li><strong>Prudence :</strong> Tenir compte des charges et pertes latentes probables, mais <strong>jamais</strong> des produits ou gains latents (spécificité forte de la comptabilité française).</li>
+        </ul>
+        <h3>2. Spécificité du PCG &amp; Structure du Passif</h3>
+        <p>L'existence d'un plan de comptes numéroté et obligatoire est une <strong>spécificité française</strong> : il n'est pas obligatoire en Allemagne et n'existe pas aux États-Unis ni en normes IFRS. Au passif, les <strong>capitaux propres</strong> sont des passifs non exigibles (capital, primes, réserves, report à nouveau, résultat).</p>
+        <h3>3. Mécanique de la TVA</h3>
+        <ul>
+          <li>L'entreprise collecte la TVA sur ses ventes (<strong>44571 TVA collectée</strong>, dette envers l'État au crédit) et déduit la TVA sur ses achats (<strong>44566</strong> sur biens/services ou <strong>44562</strong> sur immobilisations, créance sur l'État au débit).</li>
+          <li>Les comptes de charges (classe 6), de produits (classe 7) et d'immobilisations (classe 2) sont enregistrés en <strong>Hors Taxes (HT)</strong>.</li>
+          <li>Les comptes de tiers (401 Fournisseurs, 411 Clients) et les règlements (512 Banque) s'enregistrent toujours en <strong>TTC</strong>.</li>
+        </ul>
+        <div class="callout trap"><p class="callout-title">Piège fréquent de partiel (Q1 2025)</p>Lors d'un règlement partiel (ex. 30 % comptant et 70 % à crédit), le pourcentage s'applique toujours au montant <strong>TTC</strong>, jamais au montant HT !</div>
+      </div>`
+  },
+  {
+    id: `ch3`,
+    part: `Partie I — Fondements & Opérations courantes`,
+    theme: `T1`,
+    title: `3. Achats, Ventes, RRR, Affacturage, Titres, Paie & Emprunts`,
+    summary: `Remises sur facture vs avoirs (609/709), affacturage, catégories de titres, paie et 4 modes de financement.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Rabais, remises et ristournes (RRR)</h3>
+        <ul>
+          <li><strong>Sur facture initiale :</strong> Ne s'enregistrent pas séparément. On comptabilise directement le <strong>net commercial</strong> (en 607 chez l'acheteur, en 707 chez le vendeur).</li>
+          <li><strong>Hors facture (facture d'avoir) :</strong> Chez le vendeur, débit du <strong>709</strong> (RRR accordés) + débit 44571 TVA + crédit 411 Clients. Chez l'acheteur, débit 401 Fournisseurs + crédit <strong>609</strong> (RRR obtenus) + crédit 44566 TVA.</li>
+        </ul>
+        <h3>2. Affacturage (Factoring)</h3>
+        <p>L'entreprise cède ses créances clients (crédit <strong>411</strong> du montant TTC) au Factor. Celui-ci verse le net en <strong>512 Banque</strong> (débit) après retenue de commissions de service (débit <strong>6225</strong> HT + <strong>44566</strong> TVA) et d'intérêts financiers (débit <strong>661</strong>, exonérés de TVA).</p>
+        <h3>3. Classement des titres financiers</h3>
+        <table class="charter-table">
+          <thead><tr><th>Catégorie</th><th>Compte</th><th>Intention de détention</th></tr></thead>
+          <tbody>
+            <tr><td>Titres de participation</td><td>261 (Immo.)</td><td>Contrôle ou influence durable (actions uniquement)</td></tr>
+            <tr><td>TIAP</td><td>273 (Immo.)</td><td>Rentabilité à long terme sans intervention (actions uniquement)</td></tr>
+            <tr><td>Autres titres immobilisés</td><td>271 / 272 (Immo.)</td><td>Conservation durable imposée ou voulue (actions ou obligations)</td></tr>
+            <tr><td>Valeurs mobilières de placement</td><td>50 (Trésorerie)</td><td>Placement de trésorerie à court terme, cessible à tout moment</td></tr>
+          </tbody>
+        </table>
+        <h3>4. Paie &amp; Financements</h3>
+        <ul>
+          <li><strong>Paie :</strong> Débit <strong>641</strong> (salaire BRUT = net + part salariale) + Débit <strong>645</strong> (charges patronales) ; Crédit <strong>431/437</strong> (part salariale + part patronale) et Crédit <strong>512</strong> (ou 421) pour le salaire NET.</li>
+          <li><strong>Emprunts :</strong> <em>In fine</em> (intérêts constants, capital remboursé à la fin) ; <em>Amortissement constant</em> (capital constant, intérêts et annuités décroissants) ; <em>Annuité constante</em> (annuité fixe, intérêts décroissants, capital croissant).</li>
+          <li><strong>Crédit-bail (comptes sociaux) :</strong> Le bien n'entre pas à l'actif ; les redevances sont des charges externes (<strong>612</strong>).</li>
+        </ul>
+      </div>`
+  },
+  {
+    id: `ch4`,
+    part: `Partie II — Travaux d'inventaire (PCG 2025)`,
+    theme: `T2`,
+    title: `4. Inventaire, Évaluation & Amortissements`,
+    summary: `Base HT, linéaire (mise en service) vs dégressif (1er jour du mois d'achat) et distinction 681 / 28.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Démarche d'inventaire</h3>
+        <p>À la clôture, l'entreprise réalise un <strong>inventaire physique</strong> (stocks, immobilisations) et une <strong>évaluation</strong> des actifs et passifs. L'amortissement constate l'usure économique irréversible d'une immobilisation. Ne s'amortissent pas : <strong>terrains, marques, fonds commercial, titres financiers</strong>.</p>
+        <h3>2. Linéaire vs Dégressif</h3>
+        <table class="charter-table">
+          <thead><tr><th>Critère</th><th>Amortissement linéaire</th><th>Amortissement dégressif</th></tr></thead>
+          <tbody>
+            <tr><td>Base amortissable</td><td>Toujours <strong>HT</strong> (hors TVA récupérable)</td><td>Toujours <strong>HT</strong> (puis VNC les années suivantes)</td></tr>
+            <tr><td>Point de départ</td><td>Date de <strong>mise en service</strong> (prorata jours/360 ou mois)</td><td><strong>1er jour du mois d'acquisition</strong> (mois entier)</td></tr>
+            <tr><td>Taux</td><td>100 % / n</td><td>Taux linéaire × coefficient fiscal (1,25 / 1,75 / 2,25)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout rule"><p class="callout-title">Écriture &amp; distinction clé 681 vs 28</p>À chaque clôture : Débit <strong>681</strong> (Dotations aux amortissements — charge remise à zéro chaque année) / Crédit <strong>28</strong> (Amortissements — solde <strong>créditeur</strong> qui <strong>cumule</strong> l'usure depuis l'origine). Le compte <code>2</code> reste toujours à sa valeur brute d'achat HT.</div>
+      </div>`
+  },
+  {
+    id: `ch5`,
+    part: `Partie II — Travaux d'inventaire (PCG 2025)`,
+    theme: `T2`,
+    title: `5. Dépréciations, Provisions & Périmètre Exceptionnel 2025`,
+    summary: `Perte latente d'actif (29/39/49/59), créances douteuses sur HT, provisions (15) et provisions réglementées (14).`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Dépréciations (Actif) vs Provisions (Passif)</h3>
+        <ul>
+          <li><strong>Dépréciation (comptes 29, 39, 49, 59) :</strong> Perte de valeur <strong>réversible et latente</strong> d'un actif. On compare la VNC à la valeur actuelle = <strong>max(valeur vénale, valeur d'usage)</strong>. Si valeur actuelle &lt; VNC, on déprécie (Débit 681/686 / Crédit x9). Si la valeur remonte, on reprend (Débit x9 / Crédit 781/786), sans jamais dépasser le coût historique.</li>
+          <li><strong>Créances douteuses :</strong> 1) Reclassement en <strong>416 Clients douteux</strong> pour le montant <strong>TTC</strong> (Crédit 411 TTC). 2) Dépréciation (Débit 681 / Crédit 491) calculée impérativement sur le montant <strong>HT</strong> (car l'État rembourse la TVA en cas de perte définitive).</li>
+          <li><strong>Provision pour risques et charges (Classe 15) :</strong> Passif (dette) dont la nature est certaine/probable mais l'échéance ou le montant incertain (ex. litige salarié : Débit 681 / Crédit 1511).</li>
+        </ul>
+        <h3>2. Provisions réglementées (Classe 14) &amp; Résultat exceptionnel 2025</h3>
+        <p>Les provisions réglementées (ex. amortissement dérogatoire) sont purement fiscales, inscrites en <strong>capitaux propres (classe 14)</strong>, avec dotations en <strong>687</strong>. Depuis le règlement ANC 2022-06 (PCG 2025), le résultat exceptionnel est strictement limité aux dispositions fiscales et aux <strong>événements majeurs et inhabituels</strong> (cyberattaque, expropriation, abandon d'activité, litige majeur).</p>
+      </div>`
+  },
+  {
+    id: `ch6`,
+    part: `Partie II — Travaux d'inventaire (PCG 2025)`,
+    theme: `T2`,
+    title: `6. Stocks, Régularisations (FAE/FNP/CCA/PCA) & Cessions 2025`,
+    summary: `603 vs 713, régularisations d'indépendance des exercices, et cessions 757/657 en exploitation.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Variation des stocks</h3>
+        <ul>
+          <li>On <strong>annule le stock initial (SI)</strong> au débit du compte de variation (et crédit classe 3), puis on <strong>constate le stock final (SF)</strong> au débit de la classe 3 (actif du bilan) par le crédit du compte de variation.</li>
+          <li><strong>Marchandises / Matières premières → Classe 6 (603) :</strong> SI &gt; SF = solde débiteur (déstockage = charge supplémentaire). SF &gt; SI = solde créditeur (stockage = diminution des charges).</li>
+          <li><strong>Produits finis / En-cours → Classe 7 (713 Production stockée) :</strong> SI &gt; SF = solde débiteur (déstockage = diminution des produits). SF &gt; SI = solde créditeur (stockage = produit net).</li>
+        </ul>
+        <h3>2. Écritures de régularisation (Indépendance des exercices)</h3>
+        <table class="charter-table">
+          <thead><tr><th>Situation à la clôture N</th><th>Compte de bilan</th><th>Sens sur le résultat N</th></tr></thead>
+          <tbody>
+            <tr><td>Bien livré non encore facturé au client</td><td><strong>4181</strong> Clients, FAE (Débit TTC)</td><td>+ Produit (707 HT + 44587 TVA)</td></tr>
+            <tr><td>Bien/service reçu, facture fournisseur absente</td><td><strong>4081</strong> Fournisseurs, FNP (Crédit TTC)</td><td>+ Charge (6xx HT + 44586 TVA)</td></tr>
+            <tr><td>Charge comptabilisée d'avance pour N+1</td><td><strong>486</strong> CCA (Débit HT — Actif)</td><td>− Charge (Crédit 6xx HT)</td></tr>
+            <tr><td>Produit facturé d'avance (non livré en N)</td><td><strong>487</strong> PCA (Crédit HT — Passif)</td><td>− Produit (Débit 7xx HT)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout trap"><p class="callout-title">Nouveauté majeure PCG 2025 — Cessions d'immobilisations</p>Depuis 2025, la cession d'immobilisations corporelles/incorporelles se comptabilise dans le <strong>résultat d'exploitation</strong> : dotation complémentaire jusqu'au jour de cession (681 / 28), constatation du prix de vente en <strong>757</strong> (crédit HT), et sortie de l'immobilisation pour sa VNC en <strong>657 VCEAC</strong> (débit VNC) + solde du 28 (débit) et crédit du 2 (brut HT). Les VMP cédées s'enregistrent en une seule écriture (plus-value 767 ou moins-value 667).</div>
+      </div>`
+  },
+  {
+    id: `ch7`,
+    part: `Partie III — Analyse financière`,
+    theme: `T3`,
+    title: `7. Soldes Intermédiaires de Gestion (SIG) & Résultat`,
+    summary: `Cascade de la Marge commerciale et Valeur Ajoutée jusqu'à l'EBE, Résultat d'exploitation 2025, RCAI et Résultat net.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. La cascade des SIG (PCG 2025)</h3>
+        <ul>
+          <li><strong>Marge commerciale</strong> = Ventes de marchandises − Coût d'achat des marchandises vendues (achats ± variation 6037).</li>
+          <li><strong>Production de l'exercice</strong> = Production vendue + Production stockée (713) + Production immobilisée.</li>
+          <li><strong>Valeur Ajoutée (VA)</strong> = Marge commerciale + Production − Consommations de l'exercice en provenance des tiers.</li>
+          <li><strong>EBE (Excédent Brut d'Exploitation)</strong> = VA + Subventions d'exploitation − Impôts et taxes − Charges de personnel. <em>Calculé AVANT amortissements et provisions : indicateur clé pour comparer les entreprises.</em></li>
+          <li><strong>Résultat d'exploitation</strong> = EBE + Reprises (781) + Autres produits + <strong>Produits de cession (757)</strong> − Dotations (681) − Autres charges − <strong>VCEAC (657)</strong>.</li>
+          <li><strong>Résultat financier</strong> = Produits financiers − Charges financières.</li>
+          <li><strong>RCAI (Résultat Courant Avant Impôts)</strong> = Résultat d'exploitation + Résultat financier (<em>avant</em> l'exceptionnel).</li>
+          <li><strong>Résultat net</strong> = RCAI + Résultat exceptionnel − Participation des salariés − Impôt sur les bénéfices.</li>
+        </ul>
+      </div>`
+  },
+  {
+    id: `ch8`,
+    part: `Partie III — Analyse financière`,
+    theme: `T3`,
+    title: `8. Bilan financier vs fonctionnel, FRNG, BFR & Cotation`,
+    summary: `Approche liquidité vs cycles économiques, équilibre FR − BFR = Trésorerie, ratios de rotation et cotation BdF.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Deux approches du bilan</h3>
+        <ul>
+          <li><strong>Bilan financier (liquidité/exigibilité) :</strong> Valeurs <strong>nettes</strong>, dettes ventilées à plus ou moins d'un an (optique de solvabilité pour les créanciers).</li>
+          <li><strong>Bilan fonctionnel (cycles économiques) :</strong> Valeurs <strong>brutes</strong> (les amortissements, dépréciations et provisions sont ajoutés aux ressources stables) ; concours bancaires courants (CBC) en trésorerie passive.</li>
+        </ul>
+        <h3>2. Équilibre financier fondamental</h3>
+        <div class="formula-box">FRNG = Ressources stables − Emplois stables &nbsp;|&nbsp; BFR = Actifs circulants (hors tréso) − Passifs circulants (hors CBC) &nbsp;|&nbsp; Trésorerie nette = FRNG − BFR</div>
+        <p>L'équilibre financier demande de financer les emplois stables et la <strong>partie stable</strong> du BFR par des ressources longues. Si le BFRE croît plus vite que le chiffre d'affaires, la trésorerie se dégrade.</p>
+        <h3>3. Ratios de rotation &amp; Cotation Banque de France</h3>
+        <ul>
+          <li><strong>Rotation BFRE :</strong> (BFRE / CA HT) × 360 &nbsp;|&nbsp; <strong>Clients :</strong> (Clients / CA TTC) × 360 &nbsp;|&nbsp; <strong>Fournisseurs :</strong> (Fournisseurs / Achats TTC) × 360.</li>
+          <li><strong>Bases statistiques :</strong> ERICA (comptes consolidés) et BACH (comptes non consolidés).</li>
+          <li><strong>Cotation Banque de France :</strong> Accessible au dirigeant et aux banques : <strong>cote d'activité</strong> (lettre A à N selon le CA) + <strong>cote de crédit</strong> (1+ à 8, capacité à honorer les engagements à 3 ans).</li>
+        </ul>
+      </div>`
+  },
+  {
+    id: `ch9`,
+    part: `Partie IV — Normes IFRS & Évaluation`,
+    theme: `T4`,
+    title: `9. Cadre institutionnel & Adoption européenne des IFRS`,
+    summary: `Processus IASB → EFRAG → Commission européenne → Conseil et Parlement (droit d'opposition).`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Qui élabore et qui adopte les normes IFRS en Europe ?</h3>
+        <ul>
+          <li><strong>L'IASB</strong> (organisme privé international) rédige et publie les normes IFRS. Toutefois, une norme publiée par l'IASB <strong>ne s'applique pas de plein droit</strong> dans l'Union européenne.</li>
+          <li><strong>L'EFRAG</strong> organise la consultation publique technique et conseille la Commission européenne.</li>
+          <li><strong>La Commission européenne</strong> propose le texte à l'adoption (homologation) via le comité ARC.</li>
+          <li><strong>Le Conseil et le Parlement européen</strong> disposent d'un <strong>droit d'opposition</strong> avant la publication officielle au Journal officiel de l'UE (JOUE).</li>
+          <li>En France, l'<strong>ANC</strong> (Autorité des Normes Comptables) édicte le PCG pour les comptes sociaux (individuels), tandis que les groupes cotés européens publient leurs comptes consolidés en IFRS.</li>
+        </ul>
+      </div>`
+  },
+  {
+    id: `ch10`,
+    part: `Partie IV — Normes IFRS & Évaluation`,
+    theme: `T4`,
+    title: `10. Modèles statique / dynamique & Résultat global (IFRS)`,
+    summary: `Approche bilan vs compte de résultat, dirty surplus (OCI), résultat global et opérations avec les actionnaires.`,
+    contentHtml: `
+      <div class="prose">
+        <h3>1. Deux modèles conceptuels</h3>
+        <ul>
+          <li><strong>Approche par le compte de résultat (dite « dynamique ») :</strong> Privilégie le suivi de la consommation des ressources au coût historique. Réévaluer les actifs empêcherait de suivre cette consommation ; la valeur du patrimoine ressort des <strong>synergies</strong> entre actifs plus que de leur prix pris isolément.</li>
+          <li><strong>Approche par le bilan (dite « statique ») :</strong> Valorise les actifs et passifs individuellement (juste valeur).</li>
+        </ul>
+        <h3>2. Du Résultat net au Résultat global (Comprehensive Income)</h3>
+        <div class="formula-box">Résultat global = Résultat net + Autres éléments du résultat global (OCI / dirty surplus)</div>
+        <div class="formula-box">Variation des capitaux propres = Résultat global + Augmentations de capital − Dividendes versés</div>
+        <div class="callout trap"><p class="callout-title">Règle d'or IFRS (Partiel)</p>Les <strong>dividendes</strong> et augmentations de capital sont des relations avec les actionnaires : ils modifient les <strong>capitaux propres</strong>, mais n'entrent <strong>jamais</strong> ni dans le résultat net, ni dans le résultat global !</div>
+      </div>`
+  }
+];
+
+// ==================== BANQUE QCM COMPLÈTE (36 QUESTIONS : 12 T1, 12 T2, 6 T3, 6 T4) ====================
+const QCM_BANK = [
+  // --- THÈME 1 : ÉCRITURES COURANTES (12) ---
+  {
+    id: `cp-T1-015`,
+    theme: `T1`,
+    chapterId: `ch2`,
+    source: `Banque_QCM`,
+    auditNote: `Extrait partiel du fichier source (options B–E et explication complète verbatim ; énoncé et option A reconstitués d'après les chiffres de la correction officielle : Partiel 2025 Q1).`,
+    stem: `[Reconstitué d'après correction source] Une entreprise achète des marchandises pour 50 000 € HT (TVA 20 %, soit 60 000 € TTC). Elle règle 30 % par banque et 70 % à crédit. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le compte de classe 5 - Banque est crédité de 15 000 €. `,
+      `Le compte de classe 5 - Banque est crédité de 18 000 €. `,
+      `Le compte de classe 4 - Fournisseurs est crédité de 35 000 €. `,
+      `Le compte de classe 4 - Fournisseurs est crédité de 42 000 €. `,
+      `Le compte de classe 4 - TVA collectée est débité de 10 000 €. `
+    ],
+    correct: [1, 3],
+    sourceExplanation: `Le pourcentage s'applique au TTC : 60 000 × 30 % = 18 000 ; reste 42 000. A faux : achat au HT (50 000). C faux : 70 % du HT (piège du partiel 2025 Q1). E faux : TVA déductible, pas collectée.`,
+    optionReasons: [
+      `Faux : 15 000 € correspond à 30 % du montant HT (50 000 €), or un règlement est toujours TTC.`,
+      `Vrai : 60 000 € TTC × 30 % = 18 000 € au crédit du compte 512 Banque.`,
+      `Faux : 35 000 € correspond à 70 % du HT (piège classique du partiel 2025 Q1).`,
+      `Vrai : 60 000 € TTC × 70 % = 42 000 € au crédit du compte 401 Fournisseurs.`,
+      `Faux : sur un achat, c'est de la TVA déductible (44566) au débit, jamais de la TVA collectée.`
+    ],
+    trap: `Appliquer le pourcentage de règlement au montant HT au lieu du TTC.`
+  },
+  {
+    id: `ANN-2026-Q10`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Annale 2026`,
+    auditNote: `Propositions verbatim de « QCM Compta annale 2026.odt » (Q10) ; énoncé reconstitué d'après les montants exacts des propositions.`,
+    stem: `[Reconstitué d'après propositions Q10 Annale 2026] L'entreprise remet à l'affacturage 120 000 € de créances clients. Le Factor retient 1 000 € HT de commissions (TVA 20 % = 200 €) et 1 200 € d'intérêts, puis verse le solde en banque. Sélectionnez la ou les affirmation(s) exacte(s).`,
+    options: [
+      `Le compte de classe 6 - Charges financières est débité de 1 200 €. `,
+      `Le compte de classe 6 - Rémunérations d'affacturage est débité de 1 000 €. `,
+      `Le compte de classe 4 - Clients est crédité de 120 000 €. `,
+      `Le compte de classe 5 - Banque est débité de 117 600 €. `,
+      `Le compte de classe 5 - Banque est crédité de 120 000 €. `
+    ],
+    correct: [0, 1, 2, 3],
+    sourceExplanation: `Écriture : Débit 512 = 120 000 − 1 200 − 1 000 − 200 = 117 600 € ; Débit 6225 = 1 000 € ; Débit 44566 = 200 € ; Débit 661 = 1 200 € ; Crédit 411 Clients = 120 000 €.`,
+    optionReasons: [
+      `Vrai : les intérêts d'affacturage (1 200 €) sont débités en charges financières (661), exonérées de TVA.`,
+      `Vrai : la commission de service (1 000 € HT) est débitée en rémunérations d'affacturage (6225).`,
+      `Vrai : la créance cédée sort du compte 411 Clients au crédit pour 120 000 € TTC.`,
+      `Vrai : le net encaissé est 120 000 − 1 000 − 200 (TVA) − 1 200 = 117 600 € au débit de la Banque.`,
+      `Faux : la banque encaisse des fonds (débit), elle n'est pas créditée.`
+    ],
+    trap: `Oublier la TVA de 20 % (200 €) sur la commission de service (1 000 € HT), alors que les intérêts (1 200 €) sont exonérés de TVA.`
+  },
+  {
+    id: `CRS-T1-003`,
+    theme: `T1`,
+    chapterId: `ch1`,
+    source: `Cours & TD`,
+    stem: `Concernant la mécanique comptable et la balance, sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Dans une balance, la relation fondamentale est : Solde d'ouverture + Mouvements de la période = Solde de clôture.`,
+      `Par convention informatique et comptable, un solde débiteur est signé négativement (−) et un solde créditeur positivement (+).`,
+      `L'existence d'un Plan comptable général (PCG) numéroté et obligatoire est une spécificité française absente en normes IFRS ou aux États-Unis.`,
+      `Un compte de classe 6 dont le deuxième chiffre est un 6 correspond à une charge financière.`,
+      `Le mécanisme par lequel les soldes des classes 6 et 7 rejoignent le compte 12 au passif s'appelle la centralisation du résultat.`
+    ],
+    correct: [0, 2, 3, 4],
+    sourceExplanation: `Cours Ch. 1 & Ch. 2.1 : règle SMS, signature Débit (+)/Crédit (−), spécificité française du PCG, 6 en 2e position = financier, centralisation du résultat.`,
+    optionReasons: [
+      `Vrai : c'est la relation fondamentale (règle SMS) vérifiée compte par compte dans la balance.`,
+      `Faux : c'est l'inverse ! Le débit est signé positivement (+) et le crédit négativement (−).`,
+      `Vrai : le PCG numéroté obligatoire n'existe pas en IFRS, aux USA, ni de manière obligatoire en Allemagne.`,
+      `Vrai : 66 = charges financières, 76 = produits financiers.`,
+      `Vrai : la centralisation du résultat relie le compte de résultat au passif du bilan.`
+    ],
+    trap: `Inverser la convention de signe informatique entre débit (+) et crédit (−).`
+  },
+  {
+    id: `CRS-T1-004`,
+    theme: `T1`,
+    chapterId: `ch1`,
+    source: `Cours & TD`,
+    stem: `À propos des classes de comptes du PCG 2025 et du bilan, sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les classes 1 à 5 constituent les comptes de situation qui alimentent le bilan.`,
+      `Un compte de classe 4 ne peut figurer qu'à l'actif du bilan.`,
+      `Un 8 ou un 9 en deuxième position d'un numéro de compte inverse généralement le sens habituel du compte ou désigne un élément calculé.`,
+      `Le compte 120/129 (Résultat de l'exercice) figure toujours au passif du bilan dans les capitaux propres (en négatif si c'est une perte).`,
+      `Un compte de classe 5 figure toujours à l'actif du bilan, même en cas de découvert bancaire.`
+    ],
+    correct: [0, 2, 3],
+    sourceExplanation: `Cours Ch. 1 : classes 1–5 = bilan, classe 4 créances (actif) ou dettes (passif), classe 5 disponibilités (actif) ou découverts/CBC (passif), 8/9 en 2e position.`,
+    optionReasons: [
+      `Vrai : classes 1 à 5 = Bilan ; classes 6 et 7 = Compte de résultat.`,
+      `Faux : les comptes de tiers peuvent être à l'actif (créances clients) ou au passif (dettes fournisseurs, fiscales, sociales).`,
+      `Vrai : ex. 28 amortissements, 29/39/49/59 dépréciations, 609/709 RRR.`,
+      `Vrai : le résultat est toujours au passif dans les capitaux propres.`,
+      `Faux : les découverts bancaires (concours bancaires courants) figurent au passif.`
+    ],
+    trap: `Croire qu'une perte passe à l'actif ou qu'un découvert bancaire reste à l'actif.`
+  },
+  {
+    id: `CRS-T1-005`,
+    theme: `T1`,
+    chapterId: `ch2`,
+    source: `Cours & TD`,
+    stem: `Concernant les principes comptables français (PCG Art. 121-1 et suivants), sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `L'image fidèle vise à donner à voir la réalité de l'entreprise pour permettre la prise de décision sans induire en erreur.`,
+      `Le principe de prudence impose de comptabiliser à la fois les charges latentes et les produits latents dès qu'ils sont probables.`,
+      `Le principe de prudence tel que pratiqué en France est caractéristique de notre comptabilité et n'est pas universel à l'identique.`,
+      `La comparabilité et la continuité d'activité permettent de comparer les états financiers dans le temps et entre entreprises.`,
+      `Un devis émis et envoyé à un client doit immédiatement être comptabilisé en produits (classe 7).`
+    ],
+    correct: [0, 2, 3],
+    sourceExplanation: `Cours Ch. 2.2 & CM2 : prudence = charges latentes oui, produits latents non ; principe caractéristique français.`,
+    optionReasons: [
+      `Vrai : définition de l'image fidèle (Art. 121-1).`,
+      `Faux : la prudence interdit de comptabiliser les produits latents (plus-values latentes).`,
+      `Vrai : souligné explicitement en CM2 : la prudence est propre à la tradition comptable française/continentale.`,
+      `Vrai : Art. 121-2 du PCG.`,
+      `Faux : un devis n'est ni une livraison ni une facture (pas de flux comptable).`
+    ],
+    trap: `Symétriser le principe de prudence aux produits latents.`
+  },
+  {
+    id: `CRS-T1-006`,
+    theme: `T1`,
+    chapterId: `ch2`,
+    source: `Cours & TD`,
+    stem: `Une entreprise achète le 15 septembre N des marchandises pour 10 000 € HT (TVA 20 %) à crédit à 60 jours. Sélectionnez toutes les affirmations exactes lors de l'enregistrement de la facture.`,
+    options: [
+      `Le compte 607 - Achats de marchandises est débité de 12 000 €.`,
+      `Le compte 607 - Achats de marchandises est débité de 10 000 €.`,
+      `Le compte 44566 - TVA déductible est débité de 2 000 €.`,
+      `Le compte 401 - Fournisseurs est crédité de 12 000 €.`,
+      `Lors du règlement le 15 novembre N, le compte 607 sera de nouveau mouvementé.`
+    ],
+    correct: [1, 2, 3],
+    sourceExplanation: `Cours L1 Sorbonne (Exemple H2) : Débit 607 (10 000 HT), Débit 44566 (2 000), Crédit 401 (12 000 TTC). Le règlement solde 401 par 512 sans toucher au 607.`,
+    optionReasons: [
+      `Faux : les achats (classe 6) s'enregistrent toujours HT.`,
+      `Vrai : 10 000 € HT au débit du 607.`,
+      `Vrai : TVA déductible de 20 % × 10 000 = 2 000 € au débit.`,
+      `Vrai : la dette fournisseur est de 12 000 € TTC.`,
+      `Faux : le 15 novembre, on débite 401 (12 000) et on crédite 512 Banque (12 000), sans retoucher le 607.`
+    ],
+    trap: `Confondre l'enregistrement de la facture (compte de charge) et son règlement (flux de trésorerie).`
+  },
+  {
+    id: `CRS-T1-007`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `L'entreprise Alpha vend à Bêta du matériel pour 2 100 € HT avec une remise de 5 % portée sur la facture. Quinze jours plus tard, elle adresse une facture d'avoir accordant un rabais de 40 € HT (TVA 20 %) pour défaut. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Sur la facture initiale, le compte 707 est crédité de 2 100 € et le compte 709 est débité de 105 €.`,
+      `Sur la facture initiale, le compte 707 est crédité directement du net commercial de 1 995 €.`,
+      `Lors de la facture d'avoir, le compte 709 - RRR accordés est débité de 40 €.`,
+      `Lors de la facture d'avoir, le compte 44571 - TVA collectée est débité de 8 € et le compte 411 - Clients est crédité de 48 €.`,
+      `Chez le client qui reçoit l'avoir, le rabais obtenu s'enregistre au crédit du compte 609.`
+    ],
+    correct: [1, 2, 3, 4],
+    sourceExplanation: `CM3 & Séance 4 (op. 2 et 7) : RRR sur facture = net commercial en 707 ; RRR hors facture (avoir) = 709 chez le vendeur, 609 chez l'acheteur.`,
+    optionReasons: [
+      `Faux : une remise portée sur facture ne passe jamais en 709.`,
+      `Vrai : 2 100 × (1 − 0,05) = 1 995 € HT directement au crédit du 707.`,
+      `Vrai : sur un avoir séparé, le vendeur débite 709 (diminution de produits) pour 40 € HT.`,
+      `Vrai : la TVA est régularisée au débit (40 × 20 % = 8 €) et la créance client diminue de 48 € TTC.`,
+      `Vrai : chez l'acheteur, l'avoir reçu vient en diminution des charges au crédit du 609.`
+    ],
+    trap: `Utiliser les comptes 709/609 pour une remise qui figure déjà sur la facture initiale.`
+  },
+  {
+    id: `CRS-T1-008`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `Concernant le classement comptable des titres financiers (actions et obligations), sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les titres de participation (compte 261) traduisent une intention de contrôle ou d'influence durable sur la société émettrice.`,
+      `Les valeurs mobilières de placement (classe 50) correspondent à des placements de trésorerie à court terme susceptibles d'être cédés à tout moment.`,
+      `Les titres de participation et les TIAP (273) ne peuvent être constitués que d'actions.`,
+      `Il n'est pas nécessaire comptablement de distinguer les actions détenues dans des sociétés contrôlées de celles détenues en placement de trésorerie.`,
+      `Les valeurs mobilières de placement figurent en classe 2 à l'actif immobilisé.`
+    ],
+    correct: [0, 1, 2],
+    sourceExplanation: `Séance 3, CM4 révision & Annale 2026 Q11 : distinction obligatoire entre 261, 273 (actions uniquement), 271/272 et 50 VMP (trésorerie).`,
+    optionReasons: [
+      `Vrai : définition des titres de participation (immobilisations financières).`,
+      `Vrai : même conservées longtemps, si l'objectif est la trésorerie cessible à tout moment, ce sont des VMP (classe 5).`,
+      `Vrai : rappelé en CM4 révision : 261 et 273 = actions uniquement ; autres titres immobilisés = actions ou obligations.`,
+      `Faux : la distinction comptable est impérative selon l'intention de détention.`,
+      `Faux : les VMP appartiennent à la classe 5 (comptes financiers).`
+    ],
+    trap: `Confondre la durée effective de détention d'une VMP avec l'intention de contrôle.`
+  },
+  {
+    id: `CRS-T1-009`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `Le 30 janvier, l'entreprise verse par virement 50 000 € de salaires nets, avec 15 000 € de cotisations salariales et 20 000 € de charges patronales (organismes sociaux payés en février). Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le compte 641 - Rémunérations du personnel est débité de 50 000 € (salaire net).`,
+      `Le compte 641 - Rémunérations du personnel est débité du salaire brut, soit 65 000 €.`,
+      `Le compte 645 - Charges de sécurité sociale et de prévoyance est débité de 20 000 €.`,
+      `Le compte 431 - Sécurité sociale est crédité de 35 000 € au total.`,
+      `Le compte 512 - Banque est crédité de 50 000 €.`
+    ],
+    correct: [1, 2, 3, 4],
+    sourceExplanation: `Séance 4 op. 12 : Débit 641 = 65 000 € (50 000 net + 15 000 part salariale) ; Débit 645 = 20 000 € ; Crédit 431 = 35 000 € ; Crédit 512 = 50 000 €.`,
+    optionReasons: [
+      `Faux : la charge de rémunération (641) est toujours le salaire BRUT, pas le net.`,
+      `Vrai : Salaire brut = Net (50 000) + Cotisations salariales (15 000) = 65 000 €.`,
+      `Vrai : les cotisations patronales (20 000 €) vont au débit du 645.`,
+      `Vrai : l'entreprise doit 15 000 + 20 000 = 35 000 € aux organismes sociaux (crédit 431).`,
+      `Vrai : le salarié ne reçoit sur son compte que le net à payer (50 000 €).`
+    ],
+    trap: `Oublier d'ajouter les cotisations salariales (15 000 €) au salaire net pour obtenir le brut en 641.`
+  },
+  {
+    id: `CRS-T1-010`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `Une entreprise compare quatre modes de financement d'un actif de 150 000 € sur 5 ans à 6 %. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Dans un emprunt remboursable in fine, les intérêts payés chaque année sont constants et le capital est remboursé en totalité à la dernière échéance.`,
+      `Dans un emprunt à amortissement constant, l'annuité totale payée chaque année augmente progressivement.`,
+      `Dans un emprunt à annuités constantes, la part de capital remboursé augmente chaque année tandis que les intérêts diminuent.`,
+      `En crédit-bail, dans les comptes sociaux français (PCG), le bien loué figure à l'actif du bilan en classe 2 dès la signature du contrat.`,
+      `En crédit-bail, dans les comptes sociaux français, les redevances versées sont comptabilisées en charges externes (classe 612).`
+    ],
+    correct: [0, 2, 4],
+    sourceExplanation: `CM3 & Séance 4 op. 13 : in fine, amortissement constant (annuité décroissante), annuité constante, crédit-bail hors bilan en comptes sociaux français.`,
+    optionReasons: [
+      `Vrai : 6 % × 150 000 = 9 000 € d'intérêts par an, puis 150 000 + 9 000 à la 5e année.`,
+      `Faux : le capital restant dû diminue, donc les intérêts diminuent, et l'annuité totale diminue.`,
+      `Vrai : l'annuité étant constante, la baisse des intérêts libère une part croissante pour l'amortissement du capital.`,
+      `Faux : en comptes sociaux français, le locataire n'est pas propriétaire juridique (hors bilan jusqu'à la levée d'option).`,
+      `Vrai : les loyers/redevances de crédit-bail s'enregistrent en 612.`
+    ],
+    trap: `Confondre le traitement du crédit-bail en comptes sociaux français (charges 612) et en normes IFRS (inscription à l'actif).`
+  },
+  {
+    id: `CRS-T1-011`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `Le 27 janvier, l'entreprise achète un véhicule de livraison pour 20 000 € HT (TVA 20 %), payé moitié par virement et moitié à crédit. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le compte 607 - Achats de marchandises est débité de 20 000 €.`,
+      `Le compte 2182 - Matériel de transport est débité de 20 000 €.`,
+      `Le compte 44562 - TVA déductible sur immobilisations est débité de 4 000 €.`,
+      `Le compte 404 - Fournisseurs d'immobilisations est crédité de 12 000 €.`,
+      `Le compte 512 - Banque est crédité de 10 000 €.`
+    ],
+    correct: [1, 2, 3],
+    sourceExplanation: `Séance 4 op. 9 : acquisition d'immobilisation (classe 2), TVA 44562 (4 000), moitié du TTC (24 000 / 2 = 12 000) en 512 et moitié en 404.`,
+    optionReasons: [
+      `Faux : un véhicule conservé durablement est une immobilisation (classe 2), pas une marchandise (607).`,
+      `Vrai : valeur d'entrée HT de 20 000 € au débit du 2182.`,
+      `Vrai : TVA déductible sur immobilisations (44562) de 4 000 €.`,
+      `Vrai : 50 % × 24 000 € TTC = 12 000 € au crédit du 404 Fournisseurs d'immobilisations.`,
+      `Faux : 10 000 € serait la moitié du HT ! Le virement est de 12 000 € (moitié du TTC).`
+    ],
+    trap: `Passer l'immobilisation en classe 6 ou calculer le paiement comptant sur le HT.`
+  },
+  {
+    id: `CRS-T1-012`,
+    theme: `T1`,
+    chapterId: `ch3`,
+    source: `Cours & TD`,
+    stem: `Le 26 janvier, la banque prélève directement sur le compte de l'entreprise 600 € d'intérêts bancaires et 120 € TTC de commissions de services (TVA 20 %). Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les intérêts bancaires de 600 € doivent être ventilés en 500 € HT et 100 € de TVA.`,
+      `Le compte 661 - Charges d'intérêts est débité de 600 €.`,
+      `Le compte 627 - Services bancaires est débité de 100 €.`,
+      `Le compte 44566 - TVA déductible est débité de 20 €.`,
+      `Le compte 512 - Banque est crédité de 720 €.`
+    ],
+    correct: [1, 2, 3, 4],
+    sourceExplanation: `Séance 4 op. 8 : intérêts exonérés de TVA (600 € en 661) ; commissions soumises à TVA (120 / 1,2 = 100 € en 627 + 20 € en 44566) ; total prélevé 720 € au crédit du 512.`,
+    optionReasons: [
+      `Faux : les opérations de crédit / intérêts sont exonérées de TVA.`,
+      `Vrai : 600 € au débit du 661.`,
+      `Vrai : 120 € TTC / 1,20 = 100 € HT au débit du 627.`,
+      `Vrai : TVA sur commissions = 20 € au débit du 44566.`,
+      `Vrai : somme prélevée sur le compte bancaire = 600 + 120 = 720 €.`
+    ],
+    trap: `Appliquer de la TVA sur les intérêts financiers alors qu'ils en sont exonérés.`
+  },
+
+  // --- THÈME 2 : OPÉRATIONS D'INVENTAIRE (12) ---
+  {
+    id: `cp-T2-AmortDeg`,
+    theme: `T2`,
+    chapterId: `ch4`,
+    source: `Banque_QCM`,
+    auditNote: `Extrait partiel du fichier source (options C–E et explication complète verbatim ; énoncé et options A–B reconstitués d'après les chiffres exacts de la correction officielle).`,
+    stem: `[Reconstitué d'après correction source] La société acquiert le 15 juillet N un matériel d'une valeur de 100 000 € HT, amorti en mode dégressif sur 5 ans (coefficient 1,75). Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `À la clôture de l'exercice N, le compte 68 - Dotations aux amortissements est créditeur de 16 042 €. `,
+      `L'amortissement dégressif génère des dotations plus faibles au début qu'à la fin de la durée d'utilisation.`,
+      `À la clôture de l'exercice N, le compte 68 - Dotations aux amortissements est débiteur de 17 500 €. `,
+      `Selon la méthode d'amortissement dégressif, la période d'amortissement est réputée commencer le premier jour du mois d'acquisition. `,
+      `Le coefficient à appliquer pour l'amortissement dégressif est choisi librement par l'entreprise pour chaque catégorie d'immobilisations. `
+    ],
+    correct: [2, 3],
+    sourceExplanation: `Taux linéaire 100/5 = 20 %, × 1,75 = 35 %. Départ au 1er juillet (1er jour du mois d'achat), donc 6 mois : 100 000 × 35 % × 6/12 = 17 500, au débit du 68 (une charge). a faux : 16 042 compte à partir du 15 juillet, et un compte de charge n'est pas créditeur. b faux : le dégressif est plus fort au début. e faux : le coefficient est fixé par les textes fiscaux selon la durée. À retenir : en dégressif, le mois d'achat compte en entier.`,
+    optionReasons: [
+      `Faux : 16 042 € compte à partir du 15 juillet, et un compte de charge (68) est débiteur, jamais créditeur.`,
+      `Faux : l'amortissement dégressif est justement plus élevé les premières années.`,
+      `Vrai : 100 000 × (20 % × 1,75) × 6/12 = 17 500 € au débit du 68.`,
+      `Vrai : en dégressif, le mois d'acquisition compte en entier (départ au 1er jour du mois d'achat).`,
+      `Faux : les coefficients (1,25 ; 1,75 ; 2,25) sont fixés par les textes fiscaux selon la durée.`
+    ],
+    trap: `Compter un prorata exact au jour le jour (15 juillet) en dégressif au lieu du 1er juillet.`
+  },
+  {
+    id: `cp-T2-AmortLin`,
+    theme: `T2`,
+    chapterId: `ch4`,
+    source: `Banque_QCM`,
+    auditNote: `Extrait partiel du fichier source (options C–E et explication complète verbatim ; énoncé et options A–B reconstitués d'après les chiffres exacts de la correction officielle).`,
+    stem: `[Reconstitué d'après correction source] La société acquiert et met en service le 1er juillet N une immobilisation de 120 000 € TTC (TVA 20 %), amortie linéairement sur 10 ans. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `La dotation aux amortissements de l'exercice N est de 6 000 €. `,
+      `La dotation aux amortissements de l'exercice N est de 5 000 €. `,
+      `Le compte 28 - Amortissements est créditeur de 15 000 € à la clôture de l'exercice N+1. `,
+      `Le compte 28 - Amortissements est créditeur de 18 000 € à la clôture de l'exercice N+1. `,
+      `Le compte 2 - Immobilisations est débiteur de 85 000 € à la clôture de l'exercice N. `
+    ],
+    correct: [1, 2],
+    sourceExplanation: `La base est toujours HT : 120 000 / 1,2 = 100 000, soit 10 000 par an. N : 6 mois = 5 000. Fin N+1 : 5 000 + 10 000 = 15 000 au crédit du 28 (cumul). a et d faux : calculés sur le TTC. e faux : le compte d'immobilisation reste à sa valeur brute (100 000), l'usure se lit dans le 28. À retenir : le 68 repart à zéro chaque année, le 28 cumule.`,
+    optionReasons: [
+      `Faux : 6 000 € est calculé sur le TTC (120 000 × 10 % × 6/12).`,
+      `Vrai : Base HT = 120 000 / 1,2 = 100 000 € ; en N (6 mois) = 10 000 × 6/12 = 5 000 €.`,
+      `Vrai : le compte 28 cumule : 5 000 (N) + 10 000 (N+1) = 15 000 € au crédit.`,
+      `Faux : 18 000 € est calculé sur le TTC (6 000 + 12 000).`,
+      `Faux : le compte 2 reste à sa valeur brute HT d'origine (100 000 €).`
+    ],
+    trap: `Amortir sur le prix TTC au lieu du HT, ou diminuer directement le compte 2 au lieu d'utiliser le 28.`
+  },
+  {
+    id: `cp-T2-StockPF`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Banque_QCM`,
+    auditNote: `Extrait partiel du fichier source (options C–E et explication complète verbatim ; énoncé et options A–B reconstitués d'après les chiffres de la correction officielle).`,
+    stem: `[Reconstitué d'après correction source] Au début de l'exercice, le stock initial de produits finis était de 143 000 €. À la clôture, le stock final de produits finis est évalué à 140 000 €. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `À la clôture, le compte de classe 6 - Variations des stocks présente un solde débiteur de 3 000 €. `,
+      `À la clôture, le compte de classe 6 - Variations des stocks présente un solde créditeur de 3 000 €. `,
+      `À la clôture, le compte de classe 7 - Production stockée présente un solde débiteur de 3 000 €. `,
+      `À la clôture, le compte de classe 7 - Production stockée présente un solde créditeur de 3 000 €. `,
+      `À la clôture, le compte de classe 3 - Stock de produits finis présente un solde débiteur de 140 000 €. `
+    ],
+    correct: [2, 4],
+    sourceExplanation: `Produits finis = fabriqués par l'entreprise : leur variation va en classe 7 (713 Production stockée), pas en classe 6 : a et b faux. 713 débité du stock initial (143 000) et crédité du final (140 000) : solde débiteur de 3 000, c'est un déstockage. Un compte de produit débiteur diminue le résultat : normal, on a vendu plus que produit. e : l'actif montre le stock final.`,
+    optionReasons: [
+      `Faux : la variation des produits finis (fabriqués) va en classe 7 (713), pas en classe 6 (603).`,
+      `Faux : classe 6 réservée aux marchandises et matières premières achetées.`,
+      `Vrai : 713 débité de 143 000 (SI) et crédité de 140 000 (SF) → solde débiteur de 3 000 € (déstockage).`,
+      `Faux : si SF < SI, il y a déstockage, donc solde débiteur (qui réduit les produits).`,
+      `Vrai : le bilan actif (classe 3) affiche le stock final (140 000 €).`
+    ],
+    trap: `Utiliser le compte 603 au lieu du compte 713 pour des produits finis, ou inverser le sens du solde en cas de déstockage.`
+  },
+  {
+    id: `cp-T2-042`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Banque_QCM`,
+    auditNote: `Options A–C verbatim de Banque_QCM [cp-T2-042] (Annale 2025 CC2 Q17) ; options D–E complétées d'après le cours 4.2.`,
+    stem: `Sélectionnez toutes les affirmations exactes concernant les stocks et leurs variations.`,
+    options: [
+      `Le stock initial est considéré comme une charge de l'exercice.`,
+      `Le stock final de marchandises vient en diminution des charges, car il neutralise le coût d'achat des marchandises acquises mais non vendues.`,
+      `Le compte de classe 6 - Variations des stocks peut présenter, à la différence de la plupart des comptes de charges, un solde débiteur ou créditeur.`,
+      `Le stock final est inscrit au passif du bilan à la clôture de l'exercice.`,
+      `En cas de stockage de marchandises (stock final supérieur au stock initial), le compte 6037 présente un solde débiteur.`
+    ],
+    correct: [0, 1, 2],
+    sourceExplanation: `Banque_QCM [cp-T2-042] / CM 4.2 : annulation du SI au débit (charge), constatation du SF au crédit (diminution de charge) et à l'actif du bilan (classe 3).`,
+    optionReasons: [
+      `Vrai : le SI a été consommé ou vendu durant l'exercice, son annulation débite le compte de variation.`,
+      `Vrai : le SF neutralise les achats non consommés/vendus en venant au crédit du 603.`,
+      `Vrai : débiteur si SI > SF (déstockage), créditeur si SF > SI (stockage).`,
+      `Faux : le stock final est un actif (classe 3).`,
+      `Faux : si SF > SI, le crédit (SF) l'emporte sur le débit (SI), donc le solde est créditeur.`
+    ],
+    trap: `Oublier que le signe du compte 603 s'inverse selon que SF > SI (créditeur) ou SI > SF (débiteur).`
+  },
+  {
+    id: `ANN-2026-INV-Q1`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Annale 2026`,
+    stem: `Le 29 décembre N, la société a vendu pour 120 000 € TTC de marchandises à son client Bêta. Les biens ont été immédiatement retirés de l'entrepôt par Bêta mais la facture n'a été émise et comptabilisée que le 5 janvier N+1. Sélectionnez la ou les affirmation(s) exacte(s) parmi les propositions suivantes.`,
+    options: [
+      `Le compte de classe 4 - Clients, factures à établir doit être débité de 120 000 €, le compte de classe 4 - TVA sur factures à établir doit être crédité de 20 000 € et le compte de classe 4 - Produits à recevoir doit être crédité de 100 000 €.`,
+      `Le compte de classe 4 - Clients, factures à établir doit être débité de 120 000 €, le compte de classe 4 - TVA sur factures à établir doit être crédité de 20 000 € et le compte de classe 7 - Ventes de marchandises doit être crédité de 100 000 €.`,
+      `Aucune écriture n'est nécessaire à la clôture, la vente n'ayant pas encore été comptabilisée.`,
+      `Le compte de classe 4 - Clients, factures à établir doit être débité de 100 000 € et le compte de classe 7 - Ventes de marchandises doit être crédité de 100 000 €.`,
+      `Le compte de classe 6 - Variations des stocks doit être débité de 100 000 € et le compte de classe 7 - Ventes de marchandises doit être crédité de 100 000 €.`
+    ],
+    correct: [1],
+    sourceExplanation: `QCM Inventaire Annale 2026 Q1 : principe de spécialisation des exercices. La livraison ayant eu lieu en N, le produit appartient à N : Débit 4181 (120 000 TTC), Crédit 707 (100 000 HT), Crédit 44587 (20 000 TVA).`,
+    optionReasons: [
+      `Faux : le produit doit aller en classe 7 (Ventes de marchandises), pas dans un compte de classe 4.`,
+      `Vrai : écriture canonique de Facture à établir (4181 à 707 et 44587).`,
+      `Faux : la livraison étant réalisée le 29/12/N, la vente doit impérativement être rattachée à N.`,
+      `Faux : le compte 4181 (tiers) doit enregistrer le TTC (120 000 €) avec la TVA sur FAE.`,
+      `Faux : la variation de stock n'enregistre pas la créance client.`
+    ],
+    trap: `Mettre le produit HT en classe 4 (« Produits à recevoir ») au lieu du compte 707, ou oublier la TVA.`
+  },
+  {
+    id: `ANN-2026-INV-CES`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Annale 2026`,
+    stem: `La société Alpha a acquis et mis en service le 1er juillet N-3 une immobilisation d'une valeur de 240 000 € TTC (TVA 20 %). Elle est amortie linéairement sur 5 ans. L'immobilisation a été cédée le 31 mars N pour un prix de 100 000 € HT. Sélectionnez la ou les affirmation(s) exacte(s).`,
+    options: [
+      `Le compte de classe 6 - Valeur comptable des éléments d'actif cédés est débité de 110 000 €.`,
+      `Le compte de classe 6 - Valeur comptable des éléments d'actifs cédés est débité de 90 000 €.`,
+      `Une dotation complémentaire aux amortissements de 10 000 € doit être comptabilisée en N.`,
+      `La cession dégage une plus-value de 10 000 €, intégrée au résultat d'exploitation selon le PCG 2025.`,
+      `Lors de la sortie du patrimoine, le compte 2 - Immobilisations est crédité de 240 000 €.`
+    ],
+    correct: [1, 2, 3],
+    sourceExplanation: `Base HT = 200 000 € ; annuité = 40 000 €/an. Amortissements : N-3 (6 mois = 20 000) + N-2 (40 000) + N-1 (40 000) + N (3 mois = 10 000) = 110 000 €. VNC (657) = 200 000 − 110 000 = 90 000 €. Plus-value = 100 000 (757) − 90 000 (657) = +10 000 € en exploitation.`,
+    optionReasons: [
+      `Faux : 110 000 € est le cumul des amortissements (débit 28), pas la VNC (657).`,
+      `Vrai : VNC = 200 000 − 110 000 = 90 000 € au débit du 657.`,
+      `Vrai : prorata du 01/01/N au 31/03/N = 3/12 × 40 000 = 10 000 €.`,
+      `Vrai : depuis 2025, 757 (100 000) − 657 (90 000) = +10 000 € en résultat d'exploitation.`,
+      `Faux : l'immobilisation sort pour sa valeur brute HT d'entrée (200 000 €), pas le TTC.`
+    ],
+    trap: `Confondre le cumul d'amortissements (110 000 €) avec la VNC (90 000 €), ou raisonner sur le TTC (240 000 €).`
+  },
+  {
+    id: `ANN-2026-INV-LIN`,
+    theme: `T2`,
+    chapterId: `ch4`,
+    source: `Annale 2026`,
+    stem: `La société Alpha a acquis le 15 mars N-2 et mis en service le 1er avril N-2 un actif d'une valeur de 500 000 € HT. Il est amorti linéairement sur 5 ans. Sélectionnez la ou les affirmation(s) exacte(s).`,
+    options: [
+      `La dotation aux amortissements de l'exercice N-2 s'élève à 75 000 €, décomptée à partir de la mise en service.`,
+      `La dotation aux amortissements à enregistrer au titre de l'exercice N+3 est de 25 000 €.`,
+      `À la clôture de l'exercice N+2, le solde du compte de classe 2 - Amortissements est créditeur de 475 000 €.`,
+      `À la clôture de l'exercice N, le solde du compte de classe 2 - Amortissements est débiteur de 275 000 €.`,
+      `La dotation aux amortissements à comptabiliser au titre de l'exercice N est d'un montant identique à celle de l'exercice N-1.`
+    ],
+    correct: [0, 1, 2, 4],
+    sourceExplanation: `Annuité pleine = 100 000 €/an. N-2 (9 mois depuis le 01/04) = 75 000 ; N-1 = 100 000 ; N = 100 000 ; N+1 = 100 000 ; N+2 = 100 000 (cumul = 475 000 créditeur) ; N+3 (3 mois) = 25 000.`,
+    optionReasons: [
+      `Vrai : en linéaire, départ au 1er avril (mise en service) → 9/12 × 100 000 = 75 000 €.`,
+      `Vrai : le complément de la première année incomplète (3/12 × 100 000 = 25 000 €) est amorti en N+3.`,
+      `Vrai : 75 000 + 4 × 100 000 = 475 000 € au crédit du 28.`,
+      `Faux : piège sur le sens ! Le compte 28 Amortissements est CRÉDITEUR de 275 000 €, jamais débiteur.`,
+      `Vrai : N-1 et N sont deux années pleines (100 000 € chacune).`
+    ],
+    trap: `Ne pas vérifier si la proposition dit « débiteur » ou « créditeur » pour le compte 28.`
+  },
+  {
+    id: `ANN-2026-INV-FNP`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Annale 2026`,
+    stem: `À la clôture de l'exercice N, une prestation/fourniture consommée en décembre N pour 35 000 € HT (TVA 20 %) n'a pas encore fait l'objet d'une facture reçue du fournisseur. Sélectionnez la ou les affirmation(s) exacte(s).`,
+    options: [
+      `Le compte de classe 6 - Achats non stockés est débité de 35 000 € par le crédit du compte de classe 4 - Fournisseurs, factures non parvenues pour le même montant.`,
+      `Le compte de classe 6 - Achats non stockés est débité de 35 000 €, le compte de classe 4 - TVA sur factures non parvenues est débité de 7 000 € et le compte de classe 4 - Fournisseurs, factures non parvenues est crédité de 42 000 €.`,
+      `Le compte de classe 4 - Charges à payer est débité de 35 000 € par le crédit du compte de classe 4 - Fournisseurs, factures non parvenues pour le même montant.`,
+      `Cette écriture d'inventaire devra être contrepassée à l'ouverture de l'exercice N+1.`,
+      `Aucune écriture n'est nécessaire en N car la facture fournisseur n'est pas encore arrivée.`
+    ],
+    correct: [1, 3],
+    sourceExplanation: `QCM Inventaire Annale 2026 : FNP = Débit 606 (35 000 HT), Débit 44586 TVA sur FNP (7 000), Crédit 4081 Fournisseurs FNP (42 000 TTC). Contrepassation au 01/01/N+1.`,
+    optionReasons: [
+      `Faux : oublie la TVA sur factures non parvenues (7 000 €) et enregistre le 4081 en HT au lieu de TTC.`,
+      `Vrai : écriture exacte d'une facture non parvenue (FNP) en TTC.`,
+      `Faux : la charge doit impacter la classe 6 pour affecter le résultat de l'exercice N.`,
+      `Vrai : les FNP sont contrepassées à l'ouverture N+1 pour éviter un double comptage à réception de la facture.`,
+      `Faux : viole le principe d'indépendance des exercices.`
+    ],
+    trap: `Oublier le compte 44586 (TVA sur FNP) et créditer le 4081 en HT.`
+  },
+  {
+    id: `ANN-2026-INV-CLI`,
+    theme: `T2`,
+    chapterId: `ch5`,
+    source: `Annale 2026`,
+    stem: `L'entreprise détient une créance client de 120 000 € TTC (TVA 20 %, soit 100 000 € HT). Le client étant en difficulté, elle estime ne pouvoir récupérer que 40 % de sa créance. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le compte 411 - Clients est crédité de 100 000 € par le débit du compte 416 - Clients douteux.`,
+      `Le compte 411 - Clients est crédité de 120 000 € par le débit du compte 416 - Clients douteux.`,
+      `Le compte 681 - Dotations aux dépréciations est débité de 60 000 € par le crédit du compte 491 - Dépréciations des comptes clients.`,
+      `Le compte 681 - Dotations aux dépréciations est débité de 72 000 € (60 % du TTC).`,
+      `Dès qu'un client est douteux, il faut comptabiliser immédiatement une perte définitive en compte 654.`
+    ],
+    correct: [1, 2],
+    sourceExplanation: `CM5 & QCM Inventaire Annale 2026 : reclassement 411 → 416 pour le TTC (120 000 €) ; dépréciation toujours calculée sur le HT : 60 % de perte probable × 100 000 € HT = 60 000 €.`,
+    optionReasons: [
+      `Faux : le reclassement du client en 416 transfère l'intégralité de la créance TTC (120 000 €).`,
+      `Vrai : transfert du solde TTC de 411 à 416.`,
+      `Vrai : perte probable = 100 % − 40 % = 60 % du HT = 60 000 €.`,
+      `Faux : jamais sur le TTC ! La TVA est récupérable auprès de l'État si la créance devient irrécouvrable.`,
+      `Faux : 654 n'est utilisé qu'en cas de perte certaine et définitive.`
+    ],
+    trap: `Calculer la dépréciation client sur le TTC (72 000 €) ou reclasser le client en HT.`
+  },
+  {
+    id: `CRS-T2-010`,
+    theme: `T2`,
+    chapterId: `ch5`,
+    source: `Cours & TD`,
+    stem: `Une entreprise est assignée en justice par un salarié qui réclame 25 000 € ; son avocat estime probable une condamnation à 15 000 €, à une date inconnue. Par ailleurs, elle constate un amortissement dérogatoire. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Pour le litige, on comptabilise une provision de 15 000 € (débit 681 / crédit 1511), et non 25 000 €.`,
+      `Une provision traduit une perte de valeur réversible d'un élément d'actif.`,
+      `Une provision pour risques et charges est un passif dont l'échéance ou le montant n'est pas fixé de façon précise.`,
+      `Les provisions réglementées (classe 14) figurent dans les capitaux propres et leurs dotations relèvent du résultat exceptionnel (687).`,
+      `En cas de litige, on crédite le compte 491 - Dépréciations.`
+    ],
+    correct: [0, 2, 3],
+    sourceExplanation: `Cours Inventaire 4.2 & CM6 : provision litige estimée au montant probable (15 000 €) en 681 / 1511 ; classe 14 en capitaux propres et 687.`,
+    optionReasons: [
+      `Vrai : on provisionne l'estimation probable de la sortie de ressources (15 000 €).`,
+      `Faux : c'est la définition d'une dépréciation (actif), pas d'une provision (passif).`,
+      `Vrai : dette certaine/probable dans sa nature, incertaine dans son montant ou sa date.`,
+      `Vrai : les provisions réglementées sont des dispositions fiscales classées en capitaux propres (classe 14).`,
+      `Faux : 491 concerne les clients douteux, pas les litiges (1511).`
+    ],
+    trap: `Confondre dépréciation d'actif (classes 29/39/49/59) et provision au passif (classe 15).`
+  },
+  {
+    id: `CRS-T2-011`,
+    theme: `T2`,
+    chapterId: `ch5`,
+    source: `Cours & TD`,
+    stem: `Fin N-1, des VMP achetées 100 000 € valaient 80 000 € (dépréciation constatée de 20 000 €). Fin N, elles valent 112 000 €. Par ailleurs, un terrain acheté 200 000 € a une valeur vénale de 170 000 € et une valeur d'usage de 185 000 €. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Fin N, la dépréciation antérieure des VMP est reprise à hauteur de 20 000 € (débit 590 / crédit 786).`,
+      `Fin N, on constate une reprise de 32 000 € sur les VMP pour afficher 112 000 € au bilan.`,
+      `Pour le terrain, la valeur actuelle retenue est 185 000 € (max entre vénale et usage), entraînant une dépréciation de 15 000 €.`,
+      `En vertu du principe de prudence, on comptabilise un produit financier latent de 12 000 € sur les VMP.`,
+      `Les terrains ne s'amortissent pas mais peuvent faire l'objet d'une dépréciation.`
+    ],
+    correct: [0, 2, 4],
+    sourceExplanation: `CM5 & Annale 2026 Q15 : reprise limitée au montant antérieurement déprécié (20 000 €) ; valeur actuelle = max(vénale, usage) ; pas de plus-value latente.`,
+    optionReasons: [
+      `Vrai : la perte latente ayant disparu, on reprend intégralement les 20 000 € (débit 590 / crédit 786).`,
+      `Faux : impossible de reprendre plus que ce qui a été déprécié (on ne passe jamais au-dessus du coût d'achat 100 000 €).`,
+      `Vrai : max(170 000 ; 185 000) = 185 000 €, d'où 200 000 − 185 000 = 15 000 € de dépréciation.`,
+      `Faux : le principe de prudence interdit les produits latents.`,
+      `Vrai : les terrains ne s'usent pas (non amortissables) mais peuvent perdre de la valeur (dépréciables).`
+    ],
+    trap: `Reprendre 32 000 € (jusqu'à 112 000 €) alors qu'une reprise est plafonnée au coût d'origine.`
+  },
+  {
+    id: `CRS-T2-012`,
+    theme: `T2`,
+    chapterId: `ch6`,
+    source: `Cours & TD`,
+    stem: `Au 31 décembre N, une vente de 10 000 € HT a déjà été comptabilisée mais les biens n'ont pas encore été livrés. Par ailleurs, une assurance annuelle de 12 000 € payée le 1er octobre N couvre la période du 01/10/N au 30/09/N+1. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `La vente non livrée est neutralisée par le débit du 707 (10 000 €) et le crédit du 487 - Produits constatés d'avance (10 000 €).`,
+      `La part d'assurance concernant N+1 est de 9 mois, soit 9 000 € à enregistrer au débit du 486 - Charges constatées d'avance.`,
+      `Le compte 486 - Charges constatées d'avance figure au passif du bilan.`,
+      `Comptablement, une vente est rattachée à l'exercice au moment de la livraison du bien ou de l'exécution du service.`,
+      `La prime d'assurance enregistrée en octobre est diminuée par le crédit du compte 616 pour 9 000 €.`
+    ],
+    correct: [0, 1, 3, 4],
+    sourceExplanation: `CM6 : 487 PCA = passif (diminue le produit 707) ; 486 CCA = actif (diminue la charge 616) ; pas de TVA sur CCA/PCA.`,
+    optionReasons: [
+      `Vrai : les biens n'étant pas livrés, le produit appartient à N+1 → PCA au crédit pour le HT.`,
+      `Vrai : 9 mois sur 12 (janvier à septembre N+1) = 9/12 × 12 000 = 9 000 € en 486 CCA.`,
+      `Faux : 486 CCA est un actif (créance en nature) ; 487 PCA est un passif.`,
+      `Vrai : critère de spécialisation des exercices.`,
+      `Vrai : Débit 486 / Crédit 616 pour 9 000 €.`
+    ],
+    trap: `Inverser la place au bilan du 486 CCA (Actif) et du 487 PCA (Passif).`
+  },
+
+  // --- THÈME 3 : ANALYSE FINANCIÈRE (6) ---
+  {
+    id: `cp-T3-005`,
+    theme: `T3`,
+    chapterId: `ch8`,
+    source: `Banque_QCM`,
+    stem: `Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Deux approches de l'analyse du bilan sont possibles, par la liquidité ou fonctionnelle.`,
+      `L'équilibre financier requiert de financer la totalité des besoins courants par des ressources longues.`,
+      `Le fonds de roulement est l'excédent des ressources longues sur les besoins courants.`,
+      `Le besoin en fonds de roulement est la part des emplois à court terme non couverte par des ressources de même nature.`,
+      `On a toujours : fonds de roulement + besoin en fonds de roulement = solde de trésorerie.`
+    ],
+    correct: [0, 3],
+    sourceExplanation: `a : liquidité (échéances, valeurs nettes) ou fonctionnelle (cycles, valeurs brutes). b faux : seule la partie STABLE des besoins courants doit être couverte. c faux : fonds de roulement (FR) = ressources longues − emplois LONGS. d : besoin en fonds de roulement (BFR) = actifs courts − passifs courts, hors trésorerie. e faux : c'est FR − BFR = solde de trésorerie.`,
+    optionReasons: [
+      `Vrai : bilan financier (liquidité, valeurs nettes) et bilan fonctionnel (cycles, valeurs brutes).`,
+      `Faux : seule la partie STABLE des besoins courants doit être financée par des ressources longues.`,
+      `Faux : FR = Ressources longues − Emplois LONGS (pas courants).`,
+      `Vrai : BFR = Actifs à court terme (hors tréso) − Passifs à court terme (hors tréso).`,
+      `Faux : la relation fondamentale est FR − BFR = Trésorerie nette (signe moins).`
+    ],
+    trap: `Confondre « FR − BFR = Trésorerie » avec « FR + BFR » ou « totalité » au lieu de « partie stable ».`
+  },
+  {
+    id: `cp-T3-026`,
+    theme: `T3`,
+    chapterId: `ch7`,
+    source: `Banque_QCM`,
+    stem: `EBE 5 000 ; reprises 200 ; produits de cession d'immobilisations corporelles 300 ; dotations 900 ; valeur comptable des immobilisations cédées 250 ; autres produits 80 ; autres charges 30 ; charges financières 400. Quel est le résultat d'exploitation ?`,
+    options: [
+      `5 000`,
+      `4 100`,
+      `4 000`,
+      `4 350`,
+      `4 400`
+    ],
+    correct: [4],
+    sourceExplanation: `5 000 + 200 + 300 − 900 − 250 + 80 − 30 = 4 400. Depuis 2025, les cessions d'immobilisations (757 et 657) sont DANS le résultat d'exploitation : les oublier donne 4 350. Les charges financières (400) n'en font pas partie : les retirer donne 4 000. Résultat d'exploitation = ce que rapporte l'activité, avant le coût des emprunts.`,
+    optionReasons: [
+      `Faux : 5 000 est l'EBE seul.`,
+      `Faux : oublie les cessions et autres éléments.`,
+      `Faux : retire à tort les charges financières (400) qui vont dans le résultat financier.`,
+      `Faux : oublie les cessions d'immobilisations (+300 − 250 = +50), désormais incluses en exploitation (PCG 2025).`,
+      `Vrai : 5 000 + 200 + 300 − 900 − 250 + 80 − 30 = 4 400.`
+    ],
+    trap: `Oublier d'intégrer 757 et 657 (cessions) dans le résultat d'exploitation (nouveauté PCG 2025), ou inclure les charges financières.`
+  },
+  {
+    id: `cp-T3-027`,
+    theme: `T3`,
+    chapterId: `ch7`,
+    source: `Banque_QCM`,
+    stem: `Résultat d'exploitation 4 400 ; produits financiers 100 ; charges financières 400 ; charges exceptionnelles 300 (aucun produit exceptionnel) ; participation des salariés 100 ; impôt sur les bénéfices 900. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le résultat courant avant impôts est de 3 800.`,
+      `Le résultat courant avant impôts est de 4 100.`,
+      `Le résultat exceptionnel est de -300.`,
+      `Le résultat financier est de -300.`,
+      `Le résultat net est de 2 800.`
+    ],
+    correct: [1, 2, 3, 4],
+    sourceExplanation: `Résultat financier = 100 − 400 = −300 (souvent négatif : coût de la dette). RCAI (résultat courant avant impôts) = 4 400 − 300 = 4 100. Résultat net = 4 100 − 300 − 100 − 900 = 2 800. a retire l'exceptionnel dès le RCAI : justement non, « courant » veut dire AVANT l'exceptionnel.`,
+    optionReasons: [
+      `Faux : 3 800 retire à tort le résultat exceptionnel (−300) dès le RCAI.`,
+      `Vrai : RCAI = Résultat d'exploitation (4 400) + Résultat financier (−300) = 4 100.`,
+      `Vrai : 0 − 300 = −300.`,
+      `Vrai : 100 − 400 = −300.`,
+      `Vrai : 4 100 − 300 − 100 − 900 = 2 800.`
+    ],
+    trap: `Retrancher le résultat exceptionnel avant de calculer le Résultat Courant Avant Impôts (RCAI).`
+  },
+  {
+    id: `CRS-T3-EBE`,
+    theme: `T3`,
+    chapterId: `ch7`,
+    source: `Cours & TD`,
+    stem: `À propos de l'Excédent Brut d'Exploitation (EBE) et des Soldes Intermédiaires de Gestion (SIG), sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `L'EBE est calculé après déduction des dotations aux amortissements et aux provisions.`,
+      `L'EBE est peu sensible aux choix comptables (amortissements, politique financière), ce qui le rend très utile pour comparer des entreprises.`,
+      `Pour passer de la Valeur Ajoutée à l'EBE, on ajoute les subventions d'exploitation et on retranche les impôts et taxes et les charges de personnel.`,
+      `On obtient l'EBE en retirant les dotations aux amortissements de la Valeur Ajoutée.`,
+      `Le dernier solde de la cascade des SIG est l'Excédent Brut d'Exploitation.`
+    ],
+    correct: [1, 2],
+    sourceExplanation: `Banque_QCM extrait EBE : EBE = VA + subventions − impôts et taxes − personnel, calculé AVANT amortissements et provisions ; le dernier solde est le résultat net.`,
+    optionReasons: [
+      `Faux : l'EBE est calculé AVANT amortissements et provisions (« Brut »).`,
+      `Vrai : c'est son intérêt majeur pour les comparaisons sectorielles.`,
+      `Vrai : formule exacte de l'EBE à partir de la VA.`,
+      `Faux : on retire impôts/taxes et personnel, jamais les dotations.`,
+      `Faux : le dernier solde des SIG est le résultat de l'exercice.`
+    ],
+    trap: `Confondre EBE (avant dotations) et Résultat d'exploitation (après dotations).`
+  },
+  {
+    id: `CRS-T3-BFR`,
+    theme: `T3`,
+    chapterId: `ch8`,
+    source: `Cours & TD`,
+    stem: `Concernant le bilan fonctionnel, les ratios de rotation et la cotation Banque de France, sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Dans le bilan fonctionnel, les amortissements, dépréciations et provisions sont reclassés en ressources stables afin de raisonner sur les valeurs brutes.`,
+      `Les concours bancaires courants (découverts) figurent en trésorerie passive dans le bilan fonctionnel.`,
+      `Le délai de rotation des créances clients se calcule par : (Clients / CA TTC) × 360.`,
+      `La cotation Banque de France réunit une cote d'activité (lettre A à N) et une cote de crédit (1+ à 8 sur la capacité à honorer ses engagements à 3 ans).`,
+      `La base statistique BACH regroupe uniquement des comptes consolidés et ERICA des comptes non consolidés.`
+    ],
+    correct: [0, 1, 2, 3],
+    sourceExplanation: `Cours 5.1 & synthèse bilan fonctionnel : valeurs brutes, CBC en trésorerie passive, Clients/CA TTC × 360, cotation BdF A–N & 1+–8 ; ERICA = consolidés, BACH = non consolidés.`,
+    optionReasons: [
+      `Vrai : le bilan fonctionnel raisonne en coûts historiques bruts.`,
+      `Vrai : les CBC sont exclus des ressources stables et du passif circulant hors tréso.`,
+      `Vrai : les créances clients étant TTC au bilan, on rapporte au CA TTC.`,
+      `Vrai : définition exacte de la cotation Banque de France (CM 5.1).`,
+      `Faux : c'est l'inverse : ERICA = consolidés, BACH = non consolidés.`
+    ],
+    trap: `Inverser ERICA (consolidés) et BACH (non consolidés), ou diviser les créances clients par le CA HT.`
+  },
+  {
+    id: `CRS-T3-CALC`,
+    theme: `T3`,
+    chapterId: `ch8`,
+    source: `Cours & TD`,
+    stem: `Un bilan fonctionnel donne : Ressources stables 450 000 € ; Emplois stables 380 000 € ; Stocks 85 000 € ; Clients 65 000 € ; Dettes fournisseurs et fiscales 100 000 € ; Concours bancaires courants 15 000 €. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Le fonds de roulement net global (FRNG) est de +70 000 €.`,
+      `Le besoin en fonds de roulement (BFR) est de 35 000 € (en incluant les concours bancaires courants).`,
+      `Le besoin en fonds de roulement (BFR) est de +50 000 €.`,
+      `La trésorerie nette est négative de −20 000 €.`,
+      `La trésorerie nette est positive de +20 000 €, ce qui implique une trésorerie active de 35 000 €.`
+    ],
+    correct: [0, 2, 4],
+    sourceExplanation: `FRNG = 450 000 − 380 000 = 70 000 € ; BFR = (85 000 + 65 000) − 100 000 = 50 000 € ; Trésorerie nette = 70 000 − 50 000 = +20 000 € ; Trésorerie active = 20 000 + 15 000 = 35 000 €.`,
+    optionReasons: [
+      `Vrai : 450 000 − 380 000 = 70 000 €.`,
+      `Faux : les CBC sont de la trésorerie passive, ils ne rentrent jamais dans le BFR.`,
+      `Vrai : (85 000 + 65 000) − 100 000 = 50 000 €.`,
+      `Faux : FRNG (70 000) − BFR (50 000) = +20 000 €.`,
+      `Vrai : Tréso nette (20 000) = Tréso active − Tréso passive (15 000) → Tréso active = 35 000 €.`
+    ],
+    trap: `Inclure les concours bancaires courants dans les dettes du BFR.`
+  },
+
+  // --- THÈME 4 : NORMES IFRS & ÉVALUATION (6) ---
+  {
+    id: `cp-T4-017`,
+    theme: `T4`,
+    chapterId: `ch9`,
+    source: `Banque_QCM`,
+    stem: `L'adoption des normes IFRS dans l'Union européenne. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `L'ANC adopte les normes IFRS pour l'ensemble de l'Union européenne.`,
+      `Le Parlement européen rédige lui-même les normes IFRS.`,
+      `Une norme publiée par l'IASB s'applique de plein droit dans l'Union européenne.`,
+      `L'EFRAG organise la consultation publique et appuie la Commission.`,
+      `Le Conseil et le Parlement disposent d'un droit d'opposition avant la publication au Journal officiel.`
+    ],
+    correct: [3, 4],
+    sourceExplanation: `Banque_QCM [cp-T4-017] : L'IASB rédige, l'EFRAG consulte et conseille, la Commission propose et le Conseil/Parlement ont un droit d'opposition avant publication au JOUE.`,
+    optionReasons: [
+      `Faux : l'ANC est le normalisateur comptable national français (PCG).`,
+      `Faux : c'est l'IASB (organisme international privé) qui rédige les normes IFRS.`,
+      `Faux : aucune application de plein droit ; une procédure européenne d'homologation est requise.`,
+      `Vrai : rôle exact de l'EFRAG.`,
+      `Vrai : dernier verrou institutionnel européen avant publication au Journal officiel.`
+    ],
+    trap: `Confondre l'organisme rédacteur (IASB), l'organe technique consultatif (EFRAG) et le normalisateur français (ANC).`
+  },
+  {
+    id: `cp-T4-030`,
+    theme: `T4`,
+    chapterId: `ch10`,
+    source: `Banque_QCM`,
+    stem: `Un groupe présente en N : résultat net 90 000 € ; hausse de valeur d'immobilisations imputée directement en capitaux propres 25 000 € ; écarts de conversion défavorables 10 000 €, imputés de la même façon ; dividendes versés 30 000 €. On ignore l'impôt. Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les capitaux propres augmentent de 75 000 €.`,
+      `Le résultat global est de 75 000 €, après déduction des dividendes.`,
+      `Le résultat net IFRS doit être porté à 105 000 € pour inclure la hausse de valeur.`,
+      `Les autres éléments de résultat global sont de 15 000 €.`,
+      `Le résultat global est de 105 000 €.`
+    ],
+    correct: [0, 3, 4],
+    sourceExplanation: `a vrai : résultat global 105 000 − dividendes 30 000 (p. 52). b faux : les dividendes sont une relation avec les actionnaires, pas une performance (p. 13 et 52). c faux : en dirty surplus, ces variations restent hors du résultat net (p. 14 et 48). d vrai : 25 000 − 10 000, variations imputées directement (p. 48-49). e vrai : résultat net 90 000 + autres éléments 15 000 (p. 49). À retenir : dividendes : ils changent les capitaux propres, jamais le résultat.`,
+    optionReasons: [
+      `Vrai : Variation des capitaux propres = Résultat global (105 000) − Dividendes (30 000) = +75 000 €.`,
+      `Faux : les dividendes sont une relation avec les actionnaires, jamais une composante du résultat global.`,
+      `Faux : les variations imputées en capitaux propres (OCI / dirty surplus) restent hors du résultat net.`,
+      `Vrai : +25 000 − 10 000 = +15 000 €.`,
+      `Vrai : Résultat net (90 000) + Autres éléments (15 000) = 105 000 €.`
+    ],
+    trap: `Soustraire les dividendes du résultat global au lieu de les soustraire uniquement pour trouver la variation des capitaux propres.`
+  },
+  {
+    id: `cp-T4-031`,
+    theme: `T4`,
+    chapterId: `ch10`,
+    source: `Banque_QCM`,
+    stem: `Les capitaux propres d'un groupe passent de 400 000 € à 470 000 € au cours de N. Le groupe a reçu une augmentation de capital de 50 000 € et versé 20 000 € de dividendes. Son résultat net est de 55 000 €. Quel est son résultat global ?`,
+    options: [
+      `100 000 €`,
+      `20 000 €`,
+      `55 000 €`,
+      `40 000 €`,
+      `70 000 €`
+    ],
+    correct: [3],
+    sourceExplanation: `a faux : ce calcul ajoute l'apport et retire les dividendes, sens inversés (p. 52). b faux : ce calcul oublie de rajouter les dividendes : 70 000 − 50 000 (p. 52). c faux : c'est le résultat net seul (p. 49). d vrai : hausse de 70 000, moins l'apport de 50 000, plus les dividendes de 20 000. Les autres éléments sont donc de 40 000 − 55 000 = −15 000 (p. 49 et 52). e faux : c'est la hausse totale, avec les opérations des actionnaires (p. 13). À retenir : résultat global = variation des capitaux propres, une fois retirées les relations avec les actionnaires.`,
+    optionReasons: [
+      `Faux : 70 000 + 50 000 − 20 000 inverse les signes des opérations avec les actionnaires.`,
+      `Faux : 70 000 − 50 000 oublie de rajouter les dividendes versés.`,
+      `Faux : 55 000 € est uniquement le résultat net.`,
+      `Vrai : ΔCP (+70 000) − Augmentation de capital (50 000) + Dividendes (20 000) = 40 000 €.`,
+      `Faux : 70 000 € est la variation totale des capitaux propres.`
+    ],
+    trap: `Inverser le signe des apports et des dividendes quand on remonte de la variation des capitaux propres au résultat global.`
+  },
+  {
+    id: `cp-T4-042`,
+    theme: `T4`,
+    chapterId: `ch10`,
+    source: `Banque_QCM`,
+    auditNote: `Options A–D verbatim de Banque_QCM [cp-T4-042] ; option E ajoutée pour compléter à 5 propositions.`,
+    stem: `Sélectionnez toutes les affirmations exactes concernant les deux modèles comptables (approche dynamique vs statique).`,
+    options: [
+      `Le normalisateur international reconnaît officiellement la place centrale du bilan.`,
+      `Dans l'approche dynamique, réévaluer les actifs empêcherait de suivre la consommation des ressources.`,
+      `L'approche par le compte de résultat est dite statique, l'approche par le bilan dynamique.`,
+      `Dans l'approche dynamique, la valeur du patrimoine ressort des synergies entre les actifs, plus que de leur prix un par un.`,
+      `L'approche dynamique impose la réévaluation systématique de toutes les immobilisations à leur valeur de marché chaque année.`
+    ],
+    correct: [1, 3],
+    sourceExplanation: `Banque_QCM [cp-T4-042] : bilan = approche statique, compte de résultat = approche dynamique (coût historique, consommation des ressources, synergies).`,
+    optionReasons: [
+      `Faux : le normalisateur international ne proclame pas officiellement une telle primauté absolue.`,
+      `Vrai : en approche dynamique, on suit la consommation du coût historique investi dans les actifs.`,
+      `Faux : les termes sont inversés ! Compte de résultat = dynamique ; Bilan = statique.`,
+      `Vrai : l'entreprise vaut par l'usage combiné (synergies) de ses actifs, pas par leur prix de revente isolé.`,
+      `Faux : c'est justement l'inverse, l'approche dynamique repose sur le coût historique.`
+    ],
+    trap: `Inverser « dynamique » (compte de résultat) et « statique » (bilan).`
+  },
+  {
+    id: `CRS-T3-EXCEP`,
+    theme: `T4`,
+    chapterId: `ch5`,
+    source: `Cours & TD`,
+    stem: `Depuis le règlement ANC 2022-06 (PCG 2025), quel est le périmètre du résultat exceptionnel dans les comptes français ? Sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les cessions d'immobilisations corporelles et incorporelles (comptes 657 et 757) relèvent désormais du résultat d'exploitation.`,
+      `Le résultat exceptionnel inclut les écritures d'origine fiscale, telles que les dotations et reprises de provisions réglementées (classe 14).`,
+      `Le résultat exceptionnel inclut les produits et charges liés à des événements majeurs et inhabituels (cyberattaque, expropriation, abandon d'activité).`,
+      `Toute charge inhabituelle de faible montant, même liée à l'activité courante, doit être classée en résultat exceptionnel.`,
+      `Un litige courant avec un salarié relève du résultat exceptionnel (compte 687).`
+    ],
+    correct: [0, 1, 2],
+    sourceExplanation: `Cours Inventaire 4.2 & PCG 2025 : résultat exceptionnel restreint aux dispositions fiscales (classe 14) et aux événements majeurs et inhabituels ; cessions 757/657 et litiges courants en exploitation.`,
+    optionReasons: [
+      `Vrai : réforme majeure applicable dès 2025.`,
+      `Vrai : amortissements dérogatoires et provisions réglementées restent en 687/787.`,
+      `Vrai : exemples officiels cités par le règlement ANC 2022-06.`,
+      `Faux : il faut un événement à la fois majeur ET inhabituel non lié à l'exploitation courante.`,
+      `Faux : un litige salarié courant relève de l'exploitation (681 / 1511).`
+    ],
+    trap: `Classer les cessions d'immobilisations (657/757) ou les litiges salariés courants en exceptionnel comme avant 2025.`
+  },
+  {
+    id: `CRS-T4-CONSO`,
+    theme: `T4`,
+    chapterId: `ch9`,
+    source: `Cours & TD`,
+    stem: `Concernant la normalisation comptable en France et à l'international, sélectionnez toutes les affirmations exactes.`,
+    options: [
+      `Les sociétés cotées européennes établissent leurs comptes consolidés selon le référentiel IFRS.`,
+      `Les comptes sociaux (individuels) des entreprises françaises restent soumis au Plan comptable général (PCG) édicté par l'ANC.`,
+      `Le référentiel IFRS impose un plan de comptes numéroté identique à celui du PCG français.`,
+      `En normes IFRS, les dividendes versés modifient le résultat net de l'exercice.`,
+      `Dans l'analyse financière de groupes, les bases ERICA et BACH permettent de réaliser des comparaisons statistiques sur des bilans agrégés.`
+    ],
+    correct: [0, 1, 4],
+    sourceExplanation: `Cours Ch. 2.1, Ch. 5.1 & Ch. 6 : IFRS pour consolidés des groupes cotés, PCG pour comptes individuels français, pas de numérotation imposée en IFRS, ERICA/BACH.`,
+    optionReasons: [
+      `Vrai : obligation européenne depuis 2005 pour les sociétés cotées (comptes consolidés).`,
+      `Vrai : le PCG (ANC) régit les comptes sociaux en France.`,
+      `Faux : la numérotation obligatoire est une spécificité française.`,
+      `Faux : les dividendes ne modifient jamais le résultat, uniquement les capitaux propres.`,
+      `Vrai : ERICA (consolidés) et BACH (non consolidés).`
+    ],
+    trap: `Croire que les IFRS remplacent le PCG dans les comptes sociaux individuels ou imposent des numéros de comptes.`
+  }
+];
+
+// ==================== EXERCICES PHRASE -> ÉCRITURE ====================
+const JOURNAL_ACCOUNTS = [
+  { code: `2182`, label: `2182 - Matériel de transport` },
+  { code: `2818`, label: `2818 - Amortissements mat. transport` },
+  { code: `401`, label: `401 - Fournisseurs` },
+  { code: `404`, label: `404 - Fournisseurs d'immobilisations` },
+  { code: `4081`, label: `4081 - Fournisseurs, factures non parvenues` },
+  { code: `411`, label: `411 - Clients` },
+  { code: `416`, label: `416 - Clients douteux` },
+  { code: `4181`, label: `4181 - Clients, factures à établir` },
+  { code: `431`, label: `431 - Sécurité sociale` },
+  { code: `44562`, label: `44562 - TVA déductible sur immob.` },
+  { code: `44566`, label: `44566 - TVA déductible sur biens/services` },
+  { code: `44571`, label: `44571 - TVA collectée` },
+  { code: `44586`, label: `44586 - TVA sur FNP` },
+  { code: `44587`, label: `44587 - TVA sur FAE` },
+  { code: `486`, label: `486 - Charges constatées d'avance` },
+  { code: `487`, label: `487 - Produits constatés d'avance` },
+  { code: `491`, label: `491 - Dépréciations comptes clients` },
+  { code: `512`, label: `512 - Banque` },
+  { code: `606`, label: `606 - Achats non stockés` },
+  { code: `607`, label: `607 - Achats de marchandises` },
+  { code: `609`, label: `609 - RRR obtenus` },
+  { code: `616`, label: `616 - Primes d'assurance` },
+  { code: `6225`, label: `6225 - Rémunérations d'affacturage` },
+  { code: `627`, label: `627 - Services bancaires` },
+  { code: `641`, label: `641 - Rémunérations du personnel` },
+  { code: `645`, label: `645 - Charges sociales patronales` },
+  { code: `661`, label: `661 - Charges d'intérêts` },
+  { code: `681`, label: `681 - Dotations amortissements / dépréc.` },
+  { code: `706`, label: `706 - Prestations de services` },
+  { code: `707`, label: `707 - Ventes de marchandises` },
+  { code: `709`, label: `709 - RRR accordés` }
+];
+
+const JOURNAL_EXERCISES = [
+  {
+    id: `j1`,
+    level: `Niveau 1 — Débutant`,
+    title: `Achat de marchandises à crédit`,
+    build(v) {
+      const ht = v || 10000;
+      const tva = Math.round(ht * 0.2);
+      const ttc = ht + tva;
+      return {
+        prompt: `L'entreprise achète des marchandises pour ${ht.toLocaleString('fr-FR')} € HT (TVA 20 %), règlement à crédit à 60 jours.`,
+        solution: [
+          { acc: `607`, dir: `D`, amt: ht },
+          { acc: `44566`, dir: `D`, amt: tva },
+          { acc: `401`, dir: `C`, amt: ttc }
+        ],
+        tip: `Enregistrement en HT pour la charge (607), TVA déductible au débit (44566) et dette fournisseur TTC au crédit (401).`
+      };
+    },
+    variants: [5000, 10000, 15000, 25000]
+  },
+  {
+    id: `j2`,
+    level: `Niveau 1 — Débutant`,
+    title: `Vente au comptant avec remise sur facture`,
+    build(v) {
+      const brut = v || 2000;
+      const net = Math.round(brut * 0.9);
+      const tva = Math.round(net * 0.2);
+      const ttc = net + tva;
+      return {
+        prompt: `Vente au comptant par chèque de marchandises pour un brut de ${brut.toLocaleString('fr-FR')} € HT avec une remise de 10 % portée sur la facture (TVA 20 %).`,
+        solution: [
+          { acc: `512`, dir: `D`, amt: ttc },
+          { acc: `707`, dir: `C`, amt: net },
+          { acc: `44571`, dir: `C`, amt: tva }
+        ],
+        tip: `La remise sur facture ne passe pas en 709 : le compte 707 est directement crédité du net commercial (${net.toLocaleString('fr-FR')} €).`
+      };
+    },
+    variants: [2000, 4000, 6000, 10000]
+  },
+  {
+    id: `j3`,
+    level: `Niveau 2 — Intermédiaire`,
+    title: `Achat à règlement mixte (Piège HT vs TTC)`,
+    build(v) {
+      const ht = v || 50000;
+      const tva = Math.round(ht * 0.2);
+      const ttc = ht + tva;
+      const bank = Math.round(ttc * 0.3);
+      const credit = ttc - bank;
+      return {
+        prompt: `Achat de marchandises pour ${ht.toLocaleString('fr-FR')} € HT (TVA 20 %). Paiement de 30 % par virement bancaire et 70 % à crédit.`,
+        solution: [
+          { acc: `607`, dir: `D`, amt: ht },
+          { acc: `44566`, dir: `D`, amt: tva },
+          { acc: `512`, dir: `C`, amt: bank },
+          { acc: `401`, dir: `C`, amt: credit }
+        ],
+        tip: `Le pourcentage de paiement s'applique toujours au TTC (${ttc.toLocaleString('fr-FR')} €) : 30 % = ${bank.toLocaleString('fr-FR')} € en 512 et 70 % = ${credit.toLocaleString('fr-FR')} € en 401.`
+      };
+    },
+    variants: [20000, 50000, 80000, 100000]
+  },
+  {
+    id: `j4`,
+    level: `Niveau 2 — Intermédiaire`,
+    title: `Facture d'avoir — Rabais accordé hors facture`,
+    build(v) {
+      const ht = v || 500;
+      const tva = Math.round(ht * 0.2);
+      const ttc = ht + tva;
+      return {
+        prompt: `Suite à un défaut constaté après livraison, l'entreprise adresse au client un avoir lui accordant un rabais de ${ht.toLocaleString('fr-FR')} € HT (TVA 20 %).`,
+        solution: [
+          { acc: `709`, dir: `D`, amt: ht },
+          { acc: `44571`, dir: `D`, amt: tva },
+          { acc: `411`, dir: `C`, amt: ttc }
+        ],
+        tip: `Un rabais accordé hors facture s'enregistre au débit du 709 (diminution de produit), avec régularisation au débit du 44571 et crédit du 411.`
+      };
+    },
+    variants: [200, 500, 800, 1200]
+  },
+  {
+    id: `j5`,
+    level: `Niveau 2 — Intermédiaire`,
+    title: `Acquisition d'un véhicule moitié comptant, moitié à crédit`,
+    build(v) {
+      const ht = v || 20000;
+      const tva = Math.round(ht * 0.2);
+      const ttc = ht + tva;
+      const half = Math.round(ttc / 2);
+      return {
+        prompt: `Achat d'un véhicule utilitaire de livraison pour ${ht.toLocaleString('fr-FR')} € HT (TVA 20 %), payé moitié par virement et moitié à crédit.`,
+        solution: [
+          { acc: `2182`, dir: `D`, amt: ht },
+          { acc: `44562`, dir: `D`, amt: tva },
+          { acc: `512`, dir: `C`, amt: half },
+          { acc: `404`, dir: `C`, amt: half }
+        ],
+        tip: `Attention à utiliser 2182 (pas 607), 44562 (TVA sur immobilisations) et 404 (Fournisseurs d'immobilisations).`
+      };
+    },
+    variants: [10000, 20000, 30000, 40000]
+  },
+  {
+    id: `j6`,
+    level: `Niveau 3 — Partiel`,
+    title: `Affacturage de créances clients`,
+    build(v) {
+      const creance = v || 10000;
+      const comm = Math.round(creance * 0.025);
+      const tva = Math.round(comm * 0.2);
+      const interets = Math.round(creance * 0.009);
+      const net = creance - comm - tva - interets;
+      return {
+        prompt: `Remise à l'affacturage de ${creance.toLocaleString('fr-FR')} € de créances clients. Le Factor prélève ${comm.toLocaleString('fr-FR')} € HT de commissions (TVA 20 %) et ${interets.toLocaleString('fr-FR')} € d'intérêts.`,
+        solution: [
+          { acc: `512`, dir: `D`, amt: net },
+          { acc: `6225`, dir: `D`, amt: comm },
+          { acc: `44566`, dir: `D`, amt: tva },
+          { acc: `661`, dir: `D`, amt: interets },
+          { acc: `411`, dir: `C`, amt: creance }
+        ],
+        tip: `TVA uniquement sur la commission de service (${tva} €), pas sur les intérêts (${interets} €).`
+      };
+    },
+    variants: [10000, 20000, 50000, 100000]
+  },
+  {
+    id: `j7`,
+    level: `Niveau 3 — Partiel (Inventaire)`,
+    title: `Facture à établir en fin d'exercice (Annale 2026 Q1)`,
+    build(v) {
+      const ht = v || 100000;
+      const tva = Math.round(ht * 0.2);
+      const ttc = ht + tva;
+      return {
+        prompt: `Le 29 décembre N, livraison de marchandises au client Bêta pour ${ttc.toLocaleString('fr-FR')} € TTC (TVA 20 %). La facture ne sera émise que le 5 janvier N+1. Passer l'écriture au 31/12/N.`,
+        solution: [
+          { acc: `4181`, dir: `D`, amt: ttc },
+          { acc: `707`, dir: `C`, amt: ht },
+          { acc: `44587`, dir: `C`, amt: tva }
+        ],
+        tip: `La livraison a eu lieu en N → vente rattachée à N via 4181 (TTC), 707 (HT) et 44587 (TVA sur FAE).`
+      };
+    },
+    variants: [10000, 50000, 100000, 150000]
+  },
+  {
+    id: `j8`,
+    level: `Niveau 3 — Partiel (Inventaire)`,
+    title: `Dépréciation d'une créance client douteuse`,
+    build(v) {
+      const ht = v || 100000;
+      const loss = Math.round(ht * 0.6);
+      return {
+        prompt: `Un client déjà reclassé en 416 doit ${(ht * 1.2).toLocaleString('fr-FR')} € TTC (soit ${ht.toLocaleString('fr-FR')} € HT, TVA 20 %). On estime ne récupérer que 40 % de la créance. Enregistrer uniquement la dépréciation.`,
+        solution: [
+          { acc: `681`, dir: `D`, amt: loss },
+          { acc: `491`, dir: `C`, amt: loss }
+        ],
+        tip: `La dépréciation est toujours calculée sur le HT : 60 % de perte probable × ${ht.toLocaleString('fr-FR')} € HT = ${loss.toLocaleString('fr-FR')} €.`
+      };
+    },
+    variants: [10000, 50000, 100000, 200000]
+  }
+];
+
+// ==================== CAS ALPHA SÉANCE 4 (12 OPÉRATIONS) ====================
+const CAS_ALPHA_OPS = [
+  { n: `1 — 3 janv.`, enonce: `Émission d'un devis n°01-02 portant sur 8 tournevis à 70 € HT l'unité.`, cor: `<strong>Aucune écriture comptable.</strong> Un devis est une proposition commerciale sans engagement juridique ni flux comptable.` },
+  { n: `2 — 4 janv.`, enonce: `Vente à Bêta de 8 clefs (200 € HT) et 5 visseuses (100 € HT). Remise de 5 % sur facture, à crédit.`, cor: `Brut = 1 600 + 500 = 2 100 € HT. Net commercial (95 %) = 1 995 € HT. TVA 20 % = 399 €. TTC = 2 394 €.<br><strong>Débit 411</strong> : 2 394 € | <strong>Crédit 707</strong> : 1 995 € | <strong>Crédit 44571</strong> : 399 €.` },
+  { n: `3 — 5 janv.`, enonce: `Réception de la facture Gamma pour un lot d'équipements destinés à la revente : 4 200 € TTC à crédit.`, cor: `HT = 4 200 / 1,2 = 3 500 €. TVA = 700 €.<br><strong>Débit 607</strong> : 3 500 € | <strong>Débit 44566</strong> : 700 € | <strong>Crédit 401</strong> : 4 200 €.` },
+  { n: `4 — 10 janv.`, enonce: `Vente à Delta d'un établi (400 € HT) et d'une heure d'installation (100 € HT). Paiement immédiat par chèque.`, cor: `Total HT = 500 €, TVA = 100 €, TTC = 600 €.<br><strong>Débit 512</strong> : 600 € | <strong>Crédit 707</strong> : 400 € | <strong>Crédit 706</strong> : 100 € | <strong>Crédit 44571</strong> : 100 €.` },
+  { n: `5 — 12 janv.`, enonce: `Gamma prend possession du matériel commandé (1 500 € TTC) : 1 000 € par chèque, solde de 500 € à 30 jours.`, cor: `HT = 1 500 / 1,2 = 1 250 €, TVA = 250 €.<br><strong>Débit 512</strong> : 1 000 € | <strong>Débit 411</strong> : 500 € | <strong>Crédit 707</strong> : 1 250 € | <strong>Crédit 44571</strong> : 250 €.` },
+  { n: `6 — 16 janv.`, enonce: `Achat de 10 ponceuses (200 € HT l'unité), remise 10 % sur facture, 50 % par chèque, solde à 30 jours.`, cor: `Brut = 2 000 € HT, Net commercial = 1 800 € HT, TVA = 360 €, TTC = 2 160 €.<br><strong>Débit 607</strong> : 1 800 € | <strong>Débit 44566</strong> : 360 € | <strong>Crédit 512</strong> : 1 080 € | <strong>Crédit 401</strong> : 1 080 €.` },
+  { n: `7 — 19 janv.`, enonce: `Avoir adressé à Bêta : rabais supplémentaire de 10 % sur 2 clefs à molette endommagées du 4 janvier (prix net initial : 200 × 0,95 = 190 € HT pièce).`, cor: `Base rabais = 2 × 190 = 380 € HT. Rabais 10 % = 38 € HT. TVA = 7,60 €. TTC = 45,60 €.<br><strong>Débit 709</strong> : 38 € | <strong>Débit 44571</strong> : 7,60 € | <strong>Crédit 411</strong> : 45,60 €.` },
+  { n: `8 — 26 janv.`, enonce: `Prélèvement bancaire : intérêts 600 € et commissions de services 120 € TTC.`, cor: `Intérêts exonérés (600 €) ; commissions HT = 100 €, TVA = 20 €.<br><strong>Débit 661</strong> : 600 € | <strong>Débit 627</strong> : 100 € | <strong>Débit 44566</strong> : 20 € | <strong>Crédit 512</strong> : 720 €.` },
+  { n: `9 — 27 janv.`, enonce: `Achat d'un véhicule de livraison pour 20 000 € HT, moitié virement, moitié à crédit.`, cor: `TTC = 24 000 €.<br><strong>Débit 2182</strong> : 20 000 € | <strong>Débit 44562</strong> : 4 000 € | <strong>Crédit 512</strong> : 12 000 € | <strong>Crédit 404</strong> : 12 000 €.` },
+  { n: `10 — 28 janv.`, enonce: `Remise à l'affacturage de 10 000 € de créances : commissions 250 € HT, intérêts 90 €.`, cor: `TVA sur commissions = 50 €. Net viré = 10 000 − 250 − 50 − 90 = 9 610 €.<br><strong>Débit 512</strong> : 9 610 € | <strong>Débit 6225</strong> : 250 € | <strong>Débit 44566</strong> : 50 € | <strong>Débit 661</strong> : 90 € | <strong>Crédit 411</strong> : 10 000 €.` },
+  { n: `11 — 29 janv.`, enonce: `Règlement de 4 500 € dus à un fournisseur sur un achat antérieur.`, cor: `Simple extinction de dette : <strong>Débit 401</strong> : 4 500 € | <strong>Crédit 512</strong> : 4 500 €.` },
+  { n: `12 — 30 janv.`, enonce: `Virement des salaires nets 50 000 €, charges patronales 20 000 €, charges salariales 15 000 € (payées en février).`, cor: `Brut = 65 000 €.<br><strong>Débit 641</strong> : 65 000 € | <strong>Débit 645</strong> : 20 000 € | <strong>Crédit 512</strong> : 50 000 € | <strong>Crédit 431</strong> : 35 000 €.` }
+];
+
+// ==================== FLASHCARDS ====================
+const FLASHCARDS = [
+  { id: `fc1`, cat: `comptes`, q: `Que désigne un 6 en 2e position d'un numéro de compte PCG ?`, a: `Une opération financière (ex. 66 Charges financières, 76 Produits financiers, 26 Participations).` },
+  { id: `fc2`, cat: `comptes`, q: `Que désigne un 8 ou un 9 en 2e position d'un numéro de compte ?`, a: `Une inversion de sens ou un élément calculé : 28 Amortissements, 29/39/49/59 Dépréciations, 609/709 RRR.` },
+  { id: `fc3`, cat: `comptes`, q: `Quel est le compte des Factures à établir (FAE) et son sens ?`, a: `4181 — Clients, factures à établir : Débit (TTC) à l'actif du bilan, par le crédit de 707 (HT) et 44587 (TVA).` },
+  { id: `fc4`, cat: `comptes`, q: `Quel est le compte des Factures non parvenues (FNP) et son sens ?`, a: `4081 — Fournisseurs, factures non parvenues : Crédit (TTC) au passif du bilan, par le débit de 6xx (HT) et 44586 (TVA).` },
+  { id: `fc5`, cat: `comptes`, q: `486 CCA vs 487 PCA : où figurent-ils au bilan ?`, a: `486 Charges constatées d'avance = ACTIF (diminue une charge de N). 487 Produits constatés d'avance = PASSIF (diminue un produit de N).` },
+  { id: `fc6`, cat: `comptes`, q: `Cessions d'immobilisations (PCG 2025) : quels comptes et quel résultat ?`, a: `657 (VCEAC, débit VNC) et 757 (Produits de cession, crédit prix HT) — désormais intégrés au RÉSULTAT D'EXPLOITATION.` },
+  { id: `fc7`, cat: `comptes`, q: `603 vs 713 : comment distinguer les comptes de variation de stocks ?`, a: `603 (classe 6) pour marchandises et matières premières achetées ; 713 Production stockée (classe 7) pour les produits finis fabriqués.` },
+  { id: `fc8`, cat: `comptes`, q: `609 vs 709 : quand les utiliser ?`, a: `Uniquement pour les RRR hors facture (facture d'avoir) : 609 RRR obtenus (crédit chez l'acheteur), 709 RRR accordés (débit chez le vendeur).` },
+  { id: `fc9`, cat: `comptes`, q: `261 vs 273 vs 271/272 vs 50 : comment classer les titres ?`, a: `261 Participation (contrôle/actions), 273 TIAP (portefeuille LT/actions), 271-272 Autres titres immo., 50 VMP (trésorerie CT).` },
+  { id: `fc10`, cat: `comptes`, q: `Classe 14 vs Classe 15 : quelle différence ?`, a: `Classe 15 = Provisions pour risques et charges (dettes probables, ex. litige 1511). Classe 14 = Provisions réglementées (fiscales, capitaux propres, dotation 687).` },
+  { id: `fc11`, cat: `regles`, q: `Relation fondamentale de la balance (règle SMS) et signature algébrique`, a: `Solde ouverture + Mouvements = Solde clôture. Débit signé (+), Crédit signé (−) ; somme algébrique nulle.` },
+  { id: `fc12`, cat: `regles`, q: `Base et date de départ : amortissement linéaire vs dégressif`, a: `Base toujours HT. Linéaire = date de MISE EN SERVICE. Dégressif = 1er jour du mois d'ACQUISITION.` },
+  { id: `fc13`, cat: `regles`, q: `Sur quelle base calcule-t-on la dépréciation d'une créance client douteuse ?`, a: `Reclassement 411 → 416 en TTC, mais dépréciation (681/491) toujours calculée sur le montant HT.` },
+  { id: `fc14`, cat: `regles`, q: `Comment détermine-t-on la valeur actuelle d'un actif lors d'un test de dépréciation ?`, a: `Valeur actuelle = max(Valeur vénale, Valeur d'usage). On déprécie uniquement si Valeur actuelle < VNC.` },
+  { id: `fc15`, cat: `regles`, q: `Formule du passage de l'EBE au Résultat d'exploitation (PCG 2025)`, a: `EBE + Reprises (781) + Autres produits + Cessions (757) − Dotations (681) − Autres charges − VCEAC (657).` },
+  { id: `fc16`, cat: `regles`, q: `Équation de l'équilibre financier fonctionnel`, a: `FRNG = Ressources stables − Emplois stables ; BFR = Actifs circulants HT − Passifs circulants HT ; Trésorerie nette = FRNG − BFR.` },
+  { id: `fc17`, cat: `regles`, q: `Formule du délai de rotation clients et fournisseurs`, a: `Clients = (Clients / CA TTC) × 360 ; Fournisseurs = (Fournisseurs / Achats TTC) × 360.` },
+  { id: `fc18`, cat: `regles`, q: `Signification de la cotation Banque de France`, a: `Cote d'activité (lettre A à N selon le CA) + Cote de crédit (1+ à 8 sur la capacité à honorer les engagements à 3 ans).` },
+  { id: `fc19`, cat: `regles`, q: `Homologation européenne des normes IFRS`, a: `IASB rédige → EFRAG consulte et conseille → Commission propose → Conseil & Parlement ont un droit d'opposition avant JOUE.` },
+  { id: `fc20`, cat: `regles`, q: `IFRS : comment calculer le Résultat global à partir des capitaux propres ?`, a: `Résultat global = Δ Capitaux propres − Augmentations de capital + Dividendes versés = Résultat net + OCI.` }
+];
+
+// ==================== ÉTAT PERSISTANT & LOGIQUE ====================
+let appState = {
+  currentView: `dashboard`,
+  completedChapters: [],
+  qcmResults: {}, // { [id]: { passed: bool, attempts: number, lastSelected: [] } }
+  errorLog: {},   // { [id]: { count: number, reason: string, lastSelected: [] } }
+  examHistory: [], // [{ date, score20, ok30, t1, t2, t3, durationSec }]
+  hardFlashcards: []
+};
+
+let activeChapterId = `ch1`;
+let filteredQcmIds = QCM_BANK.map(q => q.id);
+let activeQcmIdx = 0;
+let currentQcmSelections = {}; // { [id]: number[] }
+let currentQcmChecked = {};    // { [id]: bool }
+
+let activeJexIdx = 0;
+let activeJexVariant = null;
+let jexLines = [{ acc: `607`, dir: `D`, amt: `` }, { acc: `44566`, dir: `D`, amt: `` }, { acc: `401`, dir: `C`, amt: `` }];
+
+let mentalCalcProblem = null;
+
+let examSession = null; // { questions: [], selections: {}, flags: {}, startedAt, remainingSec, timerId, submitted: bool }
+
+let fcIndex = 0;
+let fcRevealed = false;
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Ignore transient persistence errors
+  }
+}
+
+function getThemeStats() {
+  const map = {
+    T1: { label: `Thème 1 — Écritures courantes`, total: 0, passed: 0, colorClass: `` },
+    T2: { label: `Thème 2 — Opérations d'inventaire`, total: 0, passed: 0, colorClass: `c2` },
+    T3: { label: `Thème 3 — Analyse financière`, total: 0, passed: 0, colorClass: `c3` },
+    T4: { label: `Thème 4 — Normes IFRS & évaluation`, total: 0, passed: 0, colorClass: `c4` }
+  };
+  QCM_BANK.forEach(q => {
+    map[q.theme].total += 1;
+    if (appState.qcmResults[q.id] && appState.qcmResults[q.id].passed) {
+      map[q.theme].passed += 1;
+    }
+  });
+  return map;
+}
+
+function switchView(viewName) {
+  appState.currentView = viewName;
+  const views = [`dashboard`, `cours`, `exercices`, `qcm`, `partiel`, `erreurs`];
+  views.forEach(v => {
+    const panel = document.getElementById(`view-${v}`);
+    const tab = document.getElementById(`tab-${v}`);
+    if (panel) panel.classList.toggle(`active`, v === viewName);
+    if (tab) tab.classList.toggle(`active`, v === viewName);
+  });
+  if (viewName === `dashboard`) renderDashboard();
+  if (viewName === `cours`) renderCourses();
+  if (viewName === `exercices`) renderJournalEx();
+  if (viewName === `qcm`) renderQcmWorkspace();
+  if (viewName === `erreurs`) { renderErrorLog(); renderFlashcard(); }
+  persistState();
+}
+
+// ==================== VUE 1 : TABLEAU DE BORD ====================
+function renderDashboard() {
+  const chCount = appState.completedChapters.length;
+  const totalQ = QCM_BANK.length;
+  const passedQ = QCM_BANK.filter(q => appState.qcmResults[q.id] && appState.qcmResults[q.id].passed).length;
+  const triedQ = Object.keys(appState.qcmResults).length;
+  const errCount = Object.keys(appState.errorLog).length;
+
+  const pctGlobal = Math.round(((chCount / CHAPTERS.length) * 0.4 + (passedQ / totalQ) * 0.6) * 100);
+  const badgeProg = document.getElementById(`header-progress-badge`);
+  if (badgeProg) badgeProg.textContent = `Progression : ${pctGlobal} %`;
+
+  const lastExam = appState.examHistory.length > 0 ? appState.examHistory[0] : null;
+  const badgeExam = document.getElementById(`header-exam-badge`);
+  if (badgeExam) badgeExam.textContent = lastExam ? `Partiel blanc : ${lastExam.score20} / 20` : `Partiel blanc : -- / 20`;
+
+  const kpiCh = document.getElementById(`kpi-chapters`);
+  if (kpiCh) kpiCh.textContent = `${chCount} / ${CHAPTERS.length}`;
+  const kpiChSub = document.getElementById(`kpi-chapters-sub`);
+  if (kpiChSub) kpiChSub.textContent = chCount === CHAPTERS.length ? `Programme complet validé` : `${CHAPTERS.length - chCount} chapitres restants`;
+
+  const kpiQ = document.getElementById(`kpi-qcm`);
+  if (kpiQ) kpiQ.textContent = `${passedQ} / ${totalQ}`;
+  const kpiQSub = document.getElementById(`kpi-qcm-sub`);
+  if (kpiQSub) kpiQSub.textContent = triedQ ? `${triedQ} tentées · barème tout-ou-rien` : `Aucune question tentée pour l'instant`;
+
+  const kpiEx = document.getElementById(`kpi-exam`);
+  if (kpiEx) kpiEx.textContent = lastExam ? `${lastExam.score20} / 20` : `-- / 20`;
+  const kpiExSub = document.getElementById(`kpi-exam-sub`);
+  if (kpiExSub) kpiExSub.textContent = lastExam ? `${lastExam.ok30}/30 · le ${lastExam.date}` : `Épreuve 1 h 30 · 30 questions (10+10+10)`;
+
+  const kpiErr = document.getElementById(`kpi-errors`);
+  if (kpiErr) kpiErr.textContent = `${errCount}`;
+  const kpiErrSub = document.getElementById(`kpi-errors-sub`);
+  if (kpiErrSub) {
+    kpiErrSub.textContent = errCount > 0 ? `À retravailler en priorité` : `Zéro erreur active`;
+    kpiErrSub.className = `figure-delta ${errCount > 0 ? 'bad' : 'good'}`;
+  }
+
+  const barsEl = document.getElementById(`dashboard-themes-bars`);
+  if (barsEl) {
+    const stats = getThemeStats();
+    barsEl.innerHTML = Object.keys(stats).map(k => {
+      const s = stats[k];
+      const pct = Math.round((s.passed / s.total) * 100);
+      return `
+        <div style="margin-top: var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span><strong>${s.label}</strong></span>
+            <span><strong style="font-variant-numeric:tabular-nums;">${s.passed} / ${s.total}</strong> (${pct} %)
+              <button type="button" class="btn btn-secondary btn-sm" style="margin-left:var(--space-xs);" onclick="startQuickSeries('${k}', 12)">S'entraîner</button>
+            </span>
+          </div>
+          <div class="progress-track"><div class="progress-fill ${s.colorClass}" style="width:${pct}%;"></div></div>
+        </div>`;
+    }).join(``);
+  }
+
+  const histEl = document.getElementById(`exam-history-box`);
+  if (histEl) {
+    if (appState.examHistory.length === 0) {
+      histEl.innerHTML = `<p style="color:var(--on-surface-variant); margin:0;">Aucun examen blanc terminé. Lancez une épreuve dans « Simulateur Partiel » pour enregistrer votre score sur 20.</p>`;
+    } else {
+      histEl.innerHTML = `<table class="charter-table"><thead><tr><th>Date</th><th class="num">Note</th><th class="num">T1/T2/T3</th></tr></thead><tbody>` +
+        appState.examHistory.slice(0, 5).map(h => `<tr><td>${h.date}</td><td class="num"><strong>${h.score20}/20</strong></td><td class="num">${h.t1} · ${h.t2} · ${h.t3}</td></tr>`).join(``) +
+        `</tbody></table>`;
+    }
+  }
+}
+
+function startQuickSeries(theme, limit) {
+  const fTheme = document.getElementById(`filter-theme`);
+  const fSource = document.getElementById(`filter-source`);
+  const fStatus = document.getElementById(`filter-status`);
+  if (fTheme) fTheme.value = theme;
+  if (fSource) fSource.value = `all`;
+  if (fStatus) fStatus.value = `all`;
+  switchView(`qcm`);
+  applyQcmFilters();
+  if (limit && filteredQcmIds.length > limit) {
+    shuffleCurrentQcmList(limit);
+  }
+}
+
+function exportProgressCsv() {
+  const rows = [`ID;Theme;Source;Statut;Tentatives`];
+  QCM_BANK.forEach(q => {
+    const r = appState.qcmResults[q.id];
+    const st = !r ? `Non tentee` : (r.passed ? `Reussie` : `Ratee`);
+    rows.push(`${q.id};${q.theme};${q.source};${st};${r ? r.attempts : 0}`);
+  });
+  const csv = rows.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `progression_compta_sorbonne.csv`
+    });
+  }
+  const msg = document.getElementById(`dashboard-msg`);
+  if (msg) msg.textContent = `Export CSV généré.`;
+}
+
+function resetAllProgress(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmer la réinitialisation`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Réinitialiser mes données`;
+  appState = {
+    currentView: `dashboard`,
+    completedChapters: [],
+    qcmResults: {},
+    errorLog: {},
+    examHistory: [],
+    hardFlashcards: []
+  };
+  currentQcmSelections = {};
+  currentQcmChecked = {};
+  persistState();
+  renderDashboard();
+  const msg = document.getElementById(`dashboard-msg`);
+  if (msg) msg.textContent = `Données réinitialisées.`;
+}
+
+// ==================== VUE 2 : COURS & FICHES ====================
+function renderCourses() {
+  const label = document.getElementById(`course-progress-label`);
+  if (label) label.textContent = `${appState.completedChapters.length} / ${CHAPTERS.length} validés`;
+
+  const nav = document.getElementById(`chapter-nav-list`);
+  if (nav) {
+    nav.innerHTML = CHAPTERS.map(ch => {
+      const done = appState.completedChapters.includes(ch.id);
+      const active = ch.id === activeChapterId;
+      return `<button type="button" class="chapter-item ${active ? 'active' : ''}" onclick="selectChapter('${ch.id}')">
+        <span>${ch.title}</span>
+        ${done ? '<span class="tag tag-good">Maîtrisé</span>' : ''}
+      </button>`;
+    }).join(``);
+  }
+
+  const card = document.getElementById(`chapter-content-card`);
+  const ch = CHAPTERS.find(c => c.id === activeChapterId) || CHAPTERS[0];
+  if (card && ch) {
+    const done = appState.completedChapters.includes(ch.id);
+    const linkedQcms = QCM_BANK.filter(q => q.chapterId === ch.id);
+    card.innerHTML = `
+      <div class="row-actions" style="justify-content:space-between; margin-bottom:var(--space-sm);">
+        <span class="tag tag-navy">${ch.part}</span>
+        <button type="button" class="btn ${done ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="toggleChapterDone('${ch.id}')">
+          ${done ? '✓ Chapitre maîtrisé (annuler)' : 'Marquer comme maîtrisé'}
+        </button>
+      </div>
+      <h2 style="font-family:var(--font-headline); font-weight:400; margin:0 0 var(--space-xs);">${ch.title}</h2>
+      <p style="color:var(--on-surface-variant); margin:0 0 var(--space-md);">${ch.summary}</p>
+      ${ch.contentHtml}
+      <div class="section-head" style="margin-top:var(--space-lg);">
+        <h2>S'entraîner sur ce chapitre (${linkedQcms.length} QCM liés)</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openChapterQcms('${ch.id}')">Lancer ces ${linkedQcms.length} QCM</button>
+      </div>
+      <div style="margin-top:var(--space-sm); display:grid; gap:var(--space-xs);">
+        ${linkedQcms.map(q => {
+          const r = appState.qcmResults[q.id];
+          const st = !r ? `<span class="tag">À faire</span>` : (r.passed ? `<span class="tag tag-good">Réussi</span>` : `<span class="tag tag-bad">À revoir</span>`);
+          return `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); padding:var(--space-xs) 0; border-bottom:var(--hairline);">
+            <span><strong>[${q.id}]</strong> ${q.stem.slice(0, 95)}…</span>
+            ${st}
+          </div>`;
+        }).join(``)}
+      </div>
+    `;
+  }
+}
+
+function selectChapter(id) {
+  activeChapterId = id;
+  renderCourses();
+}
+
+function toggleChapterDone(id) {
+  const idx = appState.completedChapters.indexOf(id);
+  if (idx === -1) appState.completedChapters.push(id);
+  else appState.completedChapters.splice(idx, 1);
+  persistState();
+  renderCourses();
+  renderDashboard();
+}
+
+function openChapterQcms(chapterId) {
+  const ids = QCM_BANK.filter(q => q.chapterId === chapterId).map(q => q.id);
+  if (ids.length === 0) return;
+  filteredQcmIds = ids;
+  activeQcmIdx = 0;
+  switchView(`qcm`);
+}
+
+// ==================== VUE 3 : EXERCICES & CAS PRATIQUES ====================
+function setExerciseMode(mode) {
+  [`journal`, `cas`, `emprunt`, `calcul`].forEach(m => {
+    const p = document.getElementById(`ex-panel-${m}`);
+    const b = document.getElementById(`ex-mode-${m}`);
+    if (p) p.style.display = m === mode ? `block` : `none`;
+    if (b) {
+      b.classList.toggle(`btn-primary`, m === mode);
+      b.classList.toggle(`btn-secondary`, m !== mode);
+    }
+  });
+  if (mode === `journal`) renderJournalEx();
+  if (mode === `cas`) renderCasAlpha();
+  if (mode === `emprunt`) renderLoanComparison();
+  if (mode === `calcul`) { if (!mentalCalcProblem) newMentalCalc(); else renderMentalCalc(); }
+}
+
+function renderJournalEx() {
+  const ex = JOURNAL_EXERCISES[activeJexIdx];
+  const data = ex.build(activeJexVariant);
+  const lvl = document.getElementById(`jex-level-tag`);
+  const cnt = document.getElementById(`jex-counter-tag`);
+  const title = document.getElementById(`jex-title`);
+  const prompt = document.getElementById(`jex-prompt`);
+  if (lvl) lvl.textContent = ex.level;
+  if (cnt) cnt.textContent = `Exercice ${activeJexIdx + 1} / ${JOURNAL_EXERCISES.length}`;
+  if (title) title.textContent = ex.title;
+  if (prompt) prompt.textContent = data.prompt;
+
+  const container = document.getElementById(`jex-lines-container`);
+  if (container) {
+    const accOpts = JOURNAL_ACCOUNTS.map(a => `<option value="${a.code}">${a.label}</option>`).join(``);
+    container.innerHTML = jexLines.map((ln, idx) => `
+      <div class="journal-row">
+        <div class="field-group">
+          <label class="field-label" for="jex-acc-${idx}">Compte PCG (Ligne ${idx + 1})</label>
+          <select id="jex-acc-${idx}" class="field-control" onchange="updateJournalLine(${idx}, 'acc', this.value)">
+            ${accOpts.replace(`value="${ln.acc}"`, `value="${ln.acc}" selected`)}
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="jex-dir-${idx}">Sens</label>
+          <select id="jex-dir-${idx}" class="field-control" onchange="updateJournalLine(${idx}, 'dir', this.value)">
+            <option value="D" ${ln.dir === 'D' ? 'selected' : ''}>Débit</option>
+            <option value="C" ${ln.dir === 'C' ? 'selected' : ''}>Crédit</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="jex-amt-${idx}">Montant (€)</label>
+          <input type="number" id="jex-amt-${idx}" class="field-control" value="${ln.amt}" min="0" step="0.01" oninput="updateJournalLine(${idx}, 'amt', this.value)">
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="removeJournalLine(${idx})" ${jexLines.length <= 2 ? 'disabled' : ''}>Retirer</button>
+      </div>
+    `).join(``);
+  }
+}
+
+function updateJournalLine(idx, field, val) {
+  if (jexLines[idx]) jexLines[idx][field] = val;
+}
+
+function addJournalLine() {
+  jexLines.push({ acc: `512`, dir: `C`, amt: `` });
+  renderJournalEx();
+}
+
+function removeJournalLine(idx) {
+  if (jexLines.length > 2) {
+    jexLines.splice(idx, 1);
+    renderJournalEx();
+  }
+}
+
+function checkJournalEx() {
+  const ex = JOURNAL_EXERCISES[activeJexIdx];
+  const data = ex.build(activeJexVariant);
+  const fb = document.getElementById(`jex-feedback`);
+  if (!fb) return;
+
+  let totalD = 0;
+  let totalC = 0;
+  const cleaned = jexLines.filter(l => Number(l.amt) > 0).map(l => {
+    const num = Math.round(Number(l.amt) * 100) / 100;
+    if (l.dir === `D`) totalD += num; else totalC += num;
+    return `${l.acc}|${l.dir}|${num}`;
+  });
+
+  const expected = data.solution.map(s => `${s.acc}|${s.dir}|${s.amt}`);
+  const match = cleaned.length === expected.length && expected.every(e => cleaned.includes(e));
+
+  if (Math.abs(totalD - totalC) > 0.01) {
+    fb.innerHTML = `<div class="callout trap"><p class="callout-title">Écriture déséquilibrée</p>Total Débits (${totalD.toLocaleString('fr-FR')} €) ≠ Total Crédits (${totalC.toLocaleString('fr-FR')} €). La partie double exige l'égalité parfaite.</div>`;
+    return;
+  }
+  if (match) {
+    fb.innerHTML = `<div class="callout rule"><p class="callout-title">Écriture exacte !</p>${data.tip}</div>`;
+  } else {
+    fb.innerHTML = `<div class="callout trap"><p class="callout-title">Écriture équilibrée mais incorrecte</p>Vérifiez le choix des comptes (HT vs TTC, classe 6 vs 2, ou sens Débit/Crédit).<br><strong>Astuce :</strong> ${data.tip}</div>`;
+  }
+}
+
+function revealJournalEx() {
+  const ex = JOURNAL_EXERCISES[activeJexIdx];
+  const data = ex.build(activeJexVariant);
+  const fb = document.getElementById(`jex-feedback`);
+  if (!fb) return;
+  const rows = data.solution.map(s => {
+    const accObj = JOURNAL_ACCOUNTS.find(a => a.code === s.acc);
+    return `<tr><td>${accObj ? accObj.label : s.acc}</td><td class="num">${s.dir === 'D' ? s.amt.toLocaleString('fr-FR') + ' €' : ''}</td><td class="num">${s.dir === 'C' ? s.amt.toLocaleString('fr-FR') + ' €' : ''}</td></tr>`;
+  }).join(``);
+  fb.innerHTML = `<div class="callout"><p class="callout-title">Corrigé officiel au journal</p>
+    <table class="charter-table"><thead><tr><th>Compte</th><th class="num">Débit</th><th class="num">Crédit</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="margin:var(--space-xs) 0 0;">${data.tip}</p></div>`;
+}
+
+function prevJournalEx() {
+  activeJexIdx = (activeJexIdx - 1 + JOURNAL_EXERCISES.length) % JOURNAL_EXERCISES.length;
+  activeJexVariant = null;
+  jexLines = [{ acc: `607`, dir: `D`, amt: `` }, { acc: `44566`, dir: `D`, amt: `` }, { acc: `401`, dir: `C`, amt: `` }];
+  const fb = document.getElementById(`jex-feedback`);
+  if (fb) fb.innerHTML = ``;
+  renderJournalEx();
+}
+
+function nextJournalEx() {
+  activeJexIdx = (activeJexIdx + 1) % JOURNAL_EXERCISES.length;
+  activeJexVariant = null;
+  jexLines = [{ acc: `607`, dir: `D`, amt: `` }, { acc: `44566`, dir: `D`, amt: `` }, { acc: `401`, dir: `C`, amt: `` }];
+  const fb = document.getElementById(`jex-feedback`);
+  if (fb) fb.innerHTML = ``;
+  renderJournalEx();
+}
+
+function generateJournalVariant() {
+  const ex = JOURNAL_EXERCISES[activeJexIdx];
+  const others = ex.variants.filter(v => v !== activeJexVariant);
+  activeJexVariant = others[Math.floor(Math.random() * others.length)];
+  const fb = document.getElementById(`jex-feedback`);
+  if (fb) fb.innerHTML = ``;
+  renderJournalEx();
+}
+
+function renderCasAlpha() {
+  const box = document.getElementById(`cas-alpha-list`);
+  if (!box) return;
+  box.innerHTML = CAS_ALPHA_OPS.map(op => `
+    <div style="border-bottom:var(--hairline); padding:var(--space-sm) 0;">
+      <p style="margin:0 0 var(--space-xs);"><strong>Opération ${op.n} :</strong> ${op.enonce}</p>
+      <details><summary style="cursor:pointer; color:var(--primary); font-weight:600;">Afficher l'écriture au journal</summary>
+        <div class="callout rule" style="margin-top:var(--space-xs);">${op.cor}</div>
+      </details>
+    </div>
+  `).join(``);
+}
+
+function renderLoanComparison() {
+  const K = Math.max(1000, Number((document.getElementById(`loan-amount`) || {}).value) || 150000);
+  const r = Math.max(0.1, Number((document.getElementById(`loan-rate`) || {}).value) || 6) / 100;
+  const n = Math.max(2, Math.min(10, Number((document.getElementById(`loan-years`) || {}).value) || 5));
+  const lease = Math.max(0, Number((document.getElementById(`loan-lease`) || {}).value) || 33593.83);
+  const out = document.getElementById(`loan-comparison-output`);
+  if (!out) return;
+
+  // 1. In fine
+  let totInFine = 0;
+  const rowsInFine = [];
+  for (let y = 1; y <= n; y++) {
+    const intY = K * r;
+    const amortY = y === n ? K : 0;
+    const annY = intY + amortY;
+    totInFine += intY;
+    rowsInFine.push({ y, crd: K, intY, amortY, annY });
+  }
+
+  // 2. Amortissement constant
+  let totAConst = 0;
+  let crd2 = K;
+  const amortC = K / n;
+  const rowsAConst = [];
+  for (let y = 1; y <= n; y++) {
+    const intY = crd2 * r;
+    const annY = intY + amortC;
+    totAConst += intY;
+    rowsAConst.push({ y, crd: crd2, intY, amortY: amortC, annY });
+    crd2 -= amortC;
+  }
+
+  // 3. Annuité constante
+  const annFix = K * (r / (1 - Math.pow(1 + r, -n)));
+  let totAnn = 0;
+  let crd3 = K;
+  const rowsAnn = [];
+  for (let y = 1; y <= n; y++) {
+    const intY = crd3 * r;
+    const amortY = annFix - intY;
+    totAnn += intY;
+    rowsAnn.push({ y, crd: crd3, intY, amortY, annY: annFix });
+    crd3 -= amortY;
+  }
+
+  const totLease = lease * n;
+  const fmt = x => x.toLocaleString(`fr-FR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` €`;
+
+  out.innerHTML = `
+    <table class="charter-table">
+      <thead><tr><th>Mode de financement</th><th class="num">Décaissement total</th><th class="num">Coût total (intérêts / loyers nets)</th><th>Impact Bilan (PCG)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Emprunt In Fine</strong></td><td class="num">${fmt(K + totInFine)}</td><td class="num">${fmt(totInFine)}</td><td>Actif +${fmt(K)} / Dette 164 constante jusqu'à l'année ${n}</td></tr>
+        <tr><td><strong>2. Amortissement constant</strong></td><td class="num">${fmt(K + totAConst)}</td><td class="num">${fmt(totAConst)}</td><td>Actif +${fmt(K)} / Dette 164 décroît de ${fmt(amortC)}/an</td></tr>
+        <tr><td><strong>3. Annuité constante</strong></td><td class="num">${fmt(K + totAnn)}</td><td class="num">${fmt(totAnn)}</td><td>Actif +${fmt(K)} / Annuité fixe de ${fmt(annFix)}</td></tr>
+        <tr><td><strong>4. Crédit-bail</strong></td><td class="num">${fmt(totLease)}</td><td class="num">${fmt(totLease - K)} (surcoût vs actif)</td><td>Hors bilan (comptes sociaux) ; charge 612 de ${fmt(lease)}/an</td></tr>
+      </tbody>
+    </table>
+    <details style="margin-top:var(--space-sm);"><summary style="cursor:pointer; font-weight:600; color:var(--primary);">Afficher le détail année par année (Annuités constantes vs Amortissement constant)</summary>
+      <table class="charter-table">
+        <thead><tr><th>Année</th><th class="num">Amort. Const. — Intérêts</th><th class="num">Amort. Const. — Annuité</th><th class="num">Annuité Const. — Intérêts</th><th class="num">Annuité Const. — Capital</th></tr></thead>
+        <tbody>
+          ${rowsAConst.map((r2, i) => `<tr>
+            <td>An ${r2.y}</td>
+            <td class="num">${fmt(r2.intY)}</td>
+            <td class="num">${fmt(r2.annY)}</td>
+            <td class="num">${fmt(rowsAnn[i].intY)}</td>
+            <td class="num">${fmt(rowsAnn[i].amortY)}</td>
+          </tr>`).join(``)}
+        </tbody>
+      </table>
+    </details>
+  `;
+}
+
+function newMentalCalc() {
+  const typeSel = document.getElementById(`calc-topic`);
+  const mode = typeSel ? typeSel.value : `all`;
+  const pool = mode === `all` ? [`tva`, `amort`, `stock`, `bfr`] : [mode];
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+
+  if (pick === `tva`) {
+    const ht = [1500, 2500, 4000, 12000, 35000, 50000][Math.floor(Math.random() * 6)];
+    const ttc = Math.round(ht * 1.2);
+    mentalCalcProblem = {
+      q: `Un fournisseur facture ${ttc.toLocaleString('fr-FR')} € TTC (TVA 20 %). Retrouvez mentalement le montant HT (€).`,
+      ans: ht,
+      method: `Pour passer du TTC au HT à 20 %, divisez par 1,2 = multipliez par 5 puis divisez par 6 : ${ttc.toLocaleString('fr-FR')} ÷ 6 = ${(ttc / 6).toLocaleString('fr-FR')}, × 5 = ${ht.toLocaleString('fr-FR')} € HT.`
+    };
+  } else if (pick === `amort`) {
+    const ht = [40000, 60000, 80000, 120000][Math.floor(Math.random() * 4)];
+    const years = [4, 5, 10][Math.floor(Math.random() * 3)];
+    const months = [3, 6, 9][Math.floor(Math.random() * 3)];
+    const ans = Math.round((ht / years) * (months / 12));
+    mentalCalcProblem = {
+      q: `Immobilisation de ${ht.toLocaleString('fr-FR')} € HT mise en service pour ${months} mois en année N, amortie linéairement sur ${years} ans. Quelle est la dotation N (€) ?`,
+      ans,
+      method: `Annuité pleine = ${ht.toLocaleString('fr-FR')} / ${years} = ${(ht / years).toLocaleString('fr-FR')} €. Prorata ${months}/12 : ${ans.toLocaleString('fr-FR')} €.`
+    };
+  } else if (pick === `stock`) {
+    const si = [40000, 65000, 143000][Math.floor(Math.random() * 3)];
+    const sf = [48000, 55000, 140000][Math.floor(Math.random() * 3)];
+    const diff = si - sf;
+    mentalCalcProblem = {
+      q: `Marchandises : Stock initial = ${si.toLocaleString('fr-FR')} €, Stock final = ${sf.toLocaleString('fr-FR')} €. Quel est le solde algébrique du compte 6037 (Débit − Crédit, positif si débiteur, négatif si créditeur) ?`,
+      ans: diff,
+      method: `6037 débité de SI (${si.toLocaleString('fr-FR')}) et crédité de SF (${sf.toLocaleString('fr-FR')}) → Solde = SI − SF = ${diff.toLocaleString('fr-FR')} € (${diff >= 0 ? 'débiteur = déstockage' : 'créditeur = stockage'}).`
+    };
+  } else {
+    const rs = 400000, es = 320000, ac = 140000, pc = 90000;
+    const fr = rs - es, bfr = ac - pc, tn = fr - bfr;
+    mentalCalcProblem = {
+      q: `Ressources stables ${rs.toLocaleString('fr-FR')} €, Emplois stables ${es.toLocaleString('fr-FR')} €, Actifs circulants HT ${ac.toLocaleString('fr-FR')} €, Passifs circulants HT ${pc.toLocaleString('fr-FR')} €. Calculez la Trésorerie Nette (€).`,
+      ans: tn,
+      method: `FRNG = 400 000 − 320 000 = 80 000 €. BFR = 140 000 − 90 000 = 50 000 €. Trésorerie nette = FRNG − BFR = 80 000 − 50 000 = +30 000 €.`
+    };
+  }
+  renderMentalCalc();
+}
+
+function renderMentalCalc() {
+  const stage = document.getElementById(`mental-calc-stage`);
+  if (!stage || !mentalCalcProblem) return;
+  stage.innerHTML = `
+    <p class="prose"><strong>Énoncé :</strong> ${mentalCalcProblem.q}</p>
+    <div class="row-actions" style="align-items:end;">
+      <div class="field-group">
+        <label class="field-label" for="mental-calc-input">Votre réponse (en €)</label>
+        <input type="number" id="mental-calc-input" class="field-control">
+      </div>
+      <button type="button" class="btn btn-primary" onclick="checkMentalCalc()">Vérifier</button>
+    </div>
+    <div id="mental-calc-feedback" style="margin-top:var(--space-md);"></div>
+  `;
+}
+
+function checkMentalCalc() {
+  const inp = document.getElementById(`mental-calc-input`);
+  const fb = document.getElementById(`mental-calc-feedback`);
+  if (!inp || !fb || !mentalCalcProblem) return;
+  const val = Number(inp.value);
+  const ok = inp.value !== `` && Math.abs(val - mentalCalcProblem.ans) < 1;
+  fb.innerHTML = `<div class="callout ${ok ? 'rule' : 'trap'}">
+    <p class="callout-title">${ok ? 'Exact !' : 'À revoir — Réponse attendue : ' + mentalCalcProblem.ans.toLocaleString('fr-FR') + ' €'}</p>
+    ${mentalCalcProblem.method}
+  </div>`;
+}
+
+// ==================== VUE 4 : BANQUE QCM ====================
+function applyQcmFilters() {
+  const t = (document.getElementById(`filter-theme`) || {}).value || `all`;
+  const s = (document.getElementById(`filter-source`) || {}).value || `all`;
+  const st = (document.getElementById(`filter-status`) || {}).value || `all`;
+
+  filteredQcmIds = QCM_BANK.filter(q => {
+    if (t !== `all` && q.theme !== t) return false;
+    if (s !== `all` && q.source !== s) return false;
+    const r = appState.qcmResults[q.id];
+    if (st === `unseen` && r) return false;
+    if (st === `failed` && (!r || r.passed)) return false;
+    if (st === `passed` && (!r || !r.passed)) return false;
+    return true;
+  }).map(q => q.id);
+
+  activeQcmIdx = 0;
+  renderQcmWorkspace();
+}
+
+function shuffleCurrentQcmList(limit) {
+  const arr = [...filteredQcmIds];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  filteredQcmIds = limit ? arr.slice(0, limit) : arr.slice(0, Math.min(10, arr.length));
+  activeQcmIdx = 0;
+  renderQcmWorkspace();
+}
+
+function renderQcmWorkspace() {
+  const cnt = document.getElementById(`qcm-pool-count`);
+  if (cnt) cnt.textContent = `${filteredQcmIds.length} question(s) dans la série`;
+
+  const pills = document.getElementById(`qcm-nav-pills`);
+  const stage = document.getElementById(`qcm-active-stage`);
+  if (!pills || !stage) return;
+
+  if (filteredQcmIds.length === 0) {
+    pills.innerHTML = ``;
+    stage.innerHTML = `<div class="callout"><p class="callout-title">Aucune question correspondante</p>Modifiez vos filtres ou réinitialisez le filtre « Statut » pour afficher la banque complète.</div>`;
+    return;
+  }
+  if (activeQcmIdx >= filteredQcmIds.length) activeQcmIdx = 0;
+
+  pills.innerHTML = filteredQcmIds.map((id, i) => {
+    const r = appState.qcmResults[id];
+    let cls = i === activeQcmIdx ? `current ` : ``;
+    if (r) cls += r.passed ? `done-ok` : `done-ko`;
+    return `<button type="button" class="q-pill ${cls}" onclick="jumpQcm(${i})">${i + 1}</button>`;
+  }).join(``);
+
+  const q = QCM_BANK.find(x => x.id === filteredQcmIds[activeQcmIdx]);
+  const sel = currentQcmSelections[q.id] || [];
+  const checked = !!currentQcmChecked[q.id];
+  const letters = [`A`, `B`, `C`, `D`, `E`];
+
+  const isExact = checked && sel.length === q.correct.length && q.correct.every(c => sel.includes(c));
+  const chObj = CHAPTERS.find(c => c.id === q.chapterId);
+
+  stage.innerHTML = `
+    <div class="row-actions" style="justify-content:space-between; margin-bottom:var(--space-sm);">
+      <div class="row-actions">
+        <span class="tag tag-navy">${q.id}</span>
+        <span class="tag">${q.theme}</span>
+        <span class="tag ${q.source === 'Banque_QCM' || q.source === 'Annale 2026' ? 'tag-warn' : ''}">${q.source}</span>
+      </div>
+      <span style="font-size:var(--label-size); color:var(--on-surface-variant);">Question ${activeQcmIdx + 1} / ${filteredQcmIds.length} · Barème tout-ou-rien</span>
+    </div>
+    ${q.auditNote ? `<p style="font-size:var(--label-size); color:var(--tertiary); margin:0 0 var(--space-sm);"><em>Note source : ${q.auditNote}</em></p>` : ``}
+    <p style="font-weight:600; font-size:var(--subhead-size); margin:0 0 var(--space-md);">${q.stem}</p>
+
+    <div class="option-list">
+      ${q.options.map((opt, idx) => {
+        const isChecked = sel.includes(idx);
+        const isTrue = q.correct.includes(idx);
+        let cls = ``;
+        if (checked) {
+          if (isTrue && isChecked) cls = `opt-ok`;
+          else if (!isTrue && isChecked) cls = `opt-ko`;
+          else if (isTrue && !isChecked) cls = `opt-missed`;
+        }
+        return `<label class="option-label ${cls}">
+          <input type="checkbox" ${isChecked ? 'checked' : ''} ${checked ? 'disabled' : ''} onchange="toggleQcmOption('${q.id}', ${idx})">
+          <span><strong>${letters[idx]}.</strong> ${opt}</span>
+        </label>`;
+      }).join(``)}
+    </div>
+
+    <div class="row-actions">
+      <button type="button" class="btn btn-secondary" onclick="jumpQcm(${Math.max(0, activeQcmIdx - 1)})" ${activeQcmIdx === 0 ? 'disabled' : ''}>Précédente</button>
+      ${!checked ? `<button type="button" class="btn btn-primary" onclick="validateQcmQuestion('${q.id}')">Valider (barème tout-ou-rien)</button>`
+        : `<button type="button" class="btn btn-secondary" onclick="retrySingleQcm('${q.id}')">Refaire cette question</button>`}
+      <button type="button" class="btn btn-secondary" onclick="jumpQcm(${Math.min(filteredQcmIds.length - 1, activeQcmIdx + 1)})" ${activeQcmIdx === filteredQcmIds.length - 1 ? 'disabled' : ''}>Suivante</button>
+    </div>
+
+    ${checked ? `
+      <div class="callout ${isExact ? 'rule' : 'trap'}" style="margin-top:var(--space-md);">
+        <p class="callout-title">${isExact ? '1 / 1 point — Réponse exacte !' : '0 / 1 point — Règle tout-ou-rien (Réponse(s) exacte(s) : ' + q.correct.map(i => letters[i]).join(', ') + ')'}</p>
+        <p style="margin:0 0 var(--space-sm);"><strong>Explication source :</strong> ${q.sourceExplanation}</p>
+        <p style="margin:0 0 var(--space-sm);"><strong>Piège à repérer :</strong> ${q.trap}</p>
+        <div class="prop-breakdown">
+          ${q.optionReasons.map((r, idx) => `<div class="prop-row ${q.correct.includes(idx) ? 'is-true' : 'is-false'}"><strong>${letters[idx]} :</strong> ${r}</div>`).join(``)}
+        </div>
+        <div class="row-actions" style="margin-top:var(--space-sm);">
+          ${chObj ? `<button type="button" class="btn btn-secondary btn-sm" onclick="goToChapterFromQcm('${chObj.id}')">Revoir le cours : ${chObj.title}</button>` : ``}
+          ${!isExact ? `
+            <select class="field-control" style="min-height:36px; padding:var(--space-xs) var(--space-sm);" aria-label="Qualifier la cause de l'erreur" onchange="tagErrorReason('${q.id}', this.value)">
+              <option value="Erreur de connaissance">Qualifier l'erreur : Connaissance</option>
+              <option value="Piège lecture / formulation">Piège de lecture / formulation</option>
+              <option value="Erreur calcul HT/TTC">Calcul HT / TTC / Prorata</option>
+              <option value="Inversion Débit/Crédit">Inversion Débit / Crédit</option>
+              <option value="Confusion de compte">Confusion de compte PCG</option>
+            </select>` : ``}
+        </div>
+      </div>
+    ` : ``}
+  `;
+}
+
+function jumpQcm(idx) {
+  activeQcmIdx = idx;
+  renderQcmWorkspace();
+}
+
+function toggleQcmOption(qId, optIdx) {
+  if (!currentQcmSelections[qId]) currentQcmSelections[qId] = [];
+  const arr = currentQcmSelections[qId];
+  const p = arr.indexOf(optIdx);
+  if (p === -1) arr.push(optIdx);
+  else arr.splice(p, 1);
+}
+
+function validateQcmQuestion(qId) {
+  const q = QCM_BANK.find(x => x.id === qId);
+  if (!q) return;
+  const sel = (currentQcmSelections[qId] || []).slice().sort((a, b) => a - b);
+  const exact = sel.length === q.correct.length && q.correct.every(c => sel.includes(c));
+  currentQcmChecked[qId] = true;
+
+  const prev = appState.qcmResults[qId] || { passed: false, attempts: 0 };
+  appState.qcmResults[qId] = { passed: exact, attempts: prev.attempts + 1, lastSelected: sel };
+
+  if (!exact) {
+    const prevErr = appState.errorLog[qId] || { count: 0, reason: `À qualifier` };
+    appState.errorLog[qId] = { count: prevErr.count + 1, reason: prevErr.reason, lastSelected: sel };
+  } else if (appState.errorLog[qId]) {
+    delete appState.errorLog[qId];
+  }
+  persistState();
+  renderQcmWorkspace();
+}
+
+function retrySingleQcm(qId) {
+  currentQcmSelections[qId] = [];
+  currentQcmChecked[qId] = false;
+  renderQcmWorkspace();
+}
+
+function goToChapterFromQcm(chId) {
+  activeChapterId = chId;
+  switchView(`cours`);
+}
+
+function tagErrorReason(qId, reason) {
+  if (appState.errorLog[qId]) {
+    appState.errorLog[qId].reason = reason;
+    persistState();
+  }
+}
+
+// ==================== VUE 5 : SIMULATEUR PARTIEL (30 QUESTIONS / 90 MIN) ====================
+function sampleN(arr, n) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, n);
+}
+
+function startMockExam() {
+  const t1 = sampleN(QCM_BANK.filter(q => q.theme === `T1`), 10);
+  const t2 = sampleN(QCM_BANK.filter(q => q.theme === `T2`), 10);
+  const t3 = sampleN(QCM_BANK.filter(q => q.theme === `T3` || q.theme === `T4`), 10);
+  const qs = [...t1, ...t2, ...t3];
+
+  if (examSession && examSession.timerId) clearInterval(examSession.timerId);
+  examSession = {
+    questions: qs,
+    idx: 0,
+    selections: {},
+    flags: {},
+    remainingSec: 90 * 60,
+    submitted: false,
+    timerId: null
+  };
+
+  const intro = document.getElementById(`exam-intro-card`);
+  const run = document.getElementById(`exam-running-card`);
+  const res = document.getElementById(`exam-results-card`);
+  if (intro) intro.style.display = `none`;
+  if (run) run.style.display = `block`;
+  if (res) res.style.display = `none`;
+
+  examSession.timerId = setInterval(() => {
+    if (!examSession || examSession.submitted) return;
+    examSession.remainingSec -= 1;
+    updateExamTimerDisplay();
+    if (examSession.remainingSec <= 0) {
+      finalizeExam();
+    }
+  }, 1000);
+  updateExamTimerDisplay();
+  renderExamQuestion();
+}
+
+function updateExamTimerDisplay() {
+  const el = document.getElementById(`exam-timer`);
+  if (!el || !examSession) return;
+  const m = Math.floor(examSession.remainingSec / 60);
+  const s = examSession.remainingSec % 60;
+  el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  el.classList.toggle(`urgent`, examSession.remainingSec < 300);
+}
+
+function renderExamQuestion() {
+  if (!examSession) return;
+  const pills = document.getElementById(`exam-nav-pills`);
+  const stage = document.getElementById(`exam-question-stage`);
+  const lbl = document.getElementById(`exam-theme-label`);
+  const flagBtn = document.getElementById(`exam-flag-btn`);
+  if (!pills || !stage) return;
+
+  const q = examSession.questions[examSession.idx];
+  const letters = [`A`, `B`, `C`, `D`, `E`];
+
+  if (lbl) {
+    lbl.textContent = q.theme === `T1` ? `Thème 1 — Écritures courantes`
+      : q.theme === `T2` ? `Thème 2 — Opérations d'inventaire`
+      : `Thème 3 — Initiation financière & Normes IFRS`;
+  }
+  if (flagBtn) {
+    flagBtn.textContent = examSession.flags[q.id] ? `Retirer le drapeau` : `Marquer à revoir`;
+  }
+
+  pills.innerHTML = examSession.questions.map((item, i) => {
+    const hasAns = (examSession.selections[item.id] || []).length > 0;
+    const cls = [
+      i === examSession.idx ? `current` : ``,
+      hasAns ? `answered` : ``,
+      examSession.flags[item.id] ? `flagged` : ``
+    ].join(` `);
+    return `<button type="button" class="q-pill ${cls}" onclick="jumpExamQ(${i})">${i + 1}</button>`;
+  }).join(``);
+
+  const sel = examSession.selections[q.id] || [];
+  stage.innerHTML = `
+    <p style="font-size:var(--label-size); color:var(--on-surface-variant); margin:0 0 var(--space-xs);">Question ${examSession.idx + 1} sur 30 (sans indice, barème tout-ou-rien)</p>
+    <p style="font-weight:600; font-size:var(--subhead-size); margin:0 0 var(--space-md);">${q.stem}</p>
+    <div class="option-list">
+      ${q.options.map((opt, idx) => `
+        <label class="option-label">
+          <input type="checkbox" ${sel.includes(idx) ? 'checked' : ''} onchange="toggleExamOpt('${q.id}', ${idx})">
+          <span><strong>${letters[idx]}.</strong> ${opt}</span>
+        </label>
+      `).join(``)}
+    </div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-secondary" onclick="jumpExamQ(${Math.max(0, examSession.idx - 1)})" ${examSession.idx === 0 ? 'disabled' : ''}>Précédente</button>
+      <button type="button" class="btn btn-primary" onclick="jumpExamQ(${Math.min(29, examSession.idx + 1)})" ${examSession.idx === 29 ? 'disabled' : ''}>Suivante</button>
+    </div>
+  `;
+}
+
+function jumpExamQ(i) {
+  if (!examSession) return;
+  examSession.idx = i;
+  renderExamQuestion();
+}
+
+function toggleExamOpt(qId, optIdx) {
+  if (!examSession) return;
+  if (!examSession.selections[qId]) examSession.selections[qId] = [];
+  const arr = examSession.selections[qId];
+  const p = arr.indexOf(optIdx);
+  if (p === -1) arr.push(optIdx); else arr.splice(p, 1);
+  renderExamQuestion();
+}
+
+function toggleExamFlag() {
+  if (!examSession) return;
+  const q = examSession.questions[examSession.idx];
+  examSession.flags[q.id] = !examSession.flags[q.id];
+  renderExamQuestion();
+}
+
+function submitMockExam(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmer la soumission finale`;
+    return;
+  }
+  finalizeExam();
+}
+
+function finalizeExam() {
+  if (!examSession) return;
+  if (examSession.timerId) clearInterval(examSession.timerId);
+  examSession.submitted = true;
+
+  let ok30 = 0, t1 = 0, t2 = 0, t3 = 0;
+  const failedIds = [];
+  const letters = [`A`, `B`, `C`, `D`, `E`];
+
+  const detailsHtml = examSession.questions.map((q, i) => {
+    const sel = (examSession.selections[q.id] || []).slice().sort((a, b) => a - b);
+    const exact = sel.length === q.correct.length && q.correct.every(c => sel.includes(c));
+    const prev = appState.qcmResults[q.id] || { passed: false, attempts: 0 };
+    appState.qcmResults[q.id] = { passed: exact, attempts: prev.attempts + 1, lastSelected: sel };
+
+    if (exact) {
+      ok30 += 1;
+      if (q.theme === `T1`) t1 += 1;
+      else if (q.theme === `T2`) t2 += 1;
+      else t3 += 1;
+      if (appState.errorLog[q.id]) delete appState.errorLog[q.id];
+    } else {
+      failedIds.push(q.id);
+      const prevErr = appState.errorLog[q.id] || { count: 0, reason: `Erreur en examen blanc` };
+      appState.errorLog[q.id] = { count: prevErr.count + 1, reason: prevErr.reason, lastSelected: sel };
+    }
+    return `
+      <div style="border-bottom:var(--hairline); padding:var(--space-md) 0;">
+        <div class="row-actions" style="justify-content:space-between;">
+          <span><strong>Q${i + 1} [${q.id}]</strong> — ${q.theme}</span>
+          <span class="tag ${exact ? 'tag-good' : 'tag-bad'}">${exact ? '1/1' : '0/1'}</span>
+        </div>
+        <p style="margin:var(--space-xs) 0;">${q.stem}</p>
+        <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+          Votre réponse : <strong>${sel.length ? sel.map(k => letters[k]).join(', ') : 'Aucune'}</strong> ·
+          Attendue : <strong>${q.correct.map(k => letters[k]).join(', ')}</strong>
+        </p>
+        <p style="margin:var(--space-xs) 0 0;">${q.sourceExplanation}</p>
+      </div>`;
+  }).join(``);
+
+  const score20 = ((ok30 / 30) * 20).toFixed(2).replace(`.`, `,`);
+  const elapsedMin = Math.round((90 * 60 - examSession.remainingSec) / 60);
+  const nowStr = new Date().toLocaleDateString(`fr-FR`);
+
+  appState.examHistory.unshift({ date: nowStr, score20, ok30, t1, t2, t3, durationMin: elapsedMin });
+  persistState();
+
+  const run = document.getElementById(`exam-running-card`);
+  const res = document.getElementById(`exam-results-card`);
+  if (run) run.style.display = `none`;
+  if (res) {
+    res.style.display = `block`;
+    res.innerHTML = `
+      <div class="section-head">
+        <h2>Résultat de l'Examen Blanc</h2>
+        <span class="section-kicker">Temps utilisé : ${elapsedMin} min</span>
+      </div>
+      <div class="card-grid" style="margin:var(--space-md) 0;">
+        <div class="figure-card"><p class="figure-label">Note finale</p><p class="figure-value">${score20} / 20</p><p class="figure-delta">${ok30} / 30 exactes</p></div>
+        <div class="figure-card"><p class="figure-label">Thème 1 · Courantes</p><p class="figure-value">${t1} / 10</p></div>
+        <div class="figure-card"><p class="figure-label">Thème 2 · Inventaire</p><p class="figure-value">${t2} / 10</p></div>
+        <div class="figure-card"><p class="figure-label">Thème 3 · Finance &amp; IFRS</p><p class="figure-value">${t3} / 10</p></div>
+      </div>
+      <div class="row-actions" style="margin-bottom:var(--space-md);">
+        ${failedIds.length > 0 ? `<button type="button" class="btn btn-primary" onclick="startErrorRetrySeries()">Refaire uniquement mes ${failedIds.length} questions ratées</button>` : ``}
+        <button type="button" class="btn btn-secondary" onclick="resetExamIntro()">Nouvel examen blanc</button>
+      </div>
+      <h3 style="font-family:var(--font-headline);">Correction détaillée des 30 questions</h3>
+      ${detailsHtml}
+    `;
+  }
+  renderDashboard();
+}
+
+function resetExamIntro() {
+  const intro = document.getElementById(`exam-intro-card`);
+  const run = document.getElementById(`exam-running-card`);
+  const res = document.getElementById(`exam-results-card`);
+  if (intro) intro.style.display = `block`;
+  if (run) run.style.display = `none`;
+  if (res) res.style.display = `none`;
+  const subBtn = document.getElementById(`exam-submit-btn`);
+  if (subBtn) { subBtn.dataset.armed = `false`; subBtn.textContent = `Terminer et corriger l'épreuve`; }
+  const t = document.getElementById(`exam-timer`);
+  if (t) { t.textContent = `90:00`; t.classList.remove(`urgent`); }
+}
+
+// ==================== VUE 6 : ERREURS & FLASHCARDS ====================
+function renderErrorLog() {
+  const box = document.getElementById(`error-log-container`);
+  const btn = document.getElementById(`btn-retry-errors`);
+  if (!box) return;
+  const ids = Object.keys(appState.errorLog);
+  if (btn) btn.disabled = ids.length === 0;
+  if (ids.length === 0) {
+    box.innerHTML = `<p style="color:var(--on-surface-variant);">Aucune erreur enregistrée. Toutes les questions ratées en QCM ou au partiel blanc apparaissent ici automatiquement.</p>`;
+    return;
+  }
+  box.innerHTML = ids.map(id => {
+    const err = appState.errorLog[id];
+    const q = QCM_BANK.find(x => x.id === id);
+    if (!q) return ``;
+    return `<div style="border-bottom:var(--hairline); padding:var(--space-sm) 0;">
+      <div class="row-actions" style="justify-content:space-between;">
+        <span><strong>[${id}]</strong> · ${q.theme}</span>
+        <span class="tag tag-bad">${err.count} échec(s) · ${err.reason}</span>
+      </div>
+      <p style="margin:var(--space-xs) 0;">${q.stem}</p>
+      <p style="margin:0; font-size:var(--label-size); color:var(--tertiary);"><strong>Piège :</strong> ${q.trap}</p>
+    </div>`;
+  }).join(``);
+}
+
+function startErrorRetrySeries() {
+  const ids = Object.keys(appState.errorLog);
+  if (ids.length === 0) return;
+  ids.forEach(id => { currentQcmChecked[id] = false; currentQcmSelections[id] = []; });
+  filteredQcmIds = ids;
+  activeQcmIdx = 0;
+  switchView(`qcm`);
+}
+
+function getFilteredFlashcards() {
+  const f = (document.getElementById(`fc-filter`) || {}).value || `all`;
+  if (f === `hard`) {
+    const hard = FLASHCARDS.filter(c => appState.hardFlashcards.includes(c.id));
+    return hard.length > 0 ? hard : FLASHCARDS;
+  }
+  if (f === `comptes` || f === `regles`) return FLASHCARDS.filter(c => c.cat === f);
+  return FLASHCARDS;
+}
+
+function resetFlashcardDeck() {
+  fcIndex = 0;
+  fcRevealed = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const deck = getFilteredFlashcards();
+  if (fcIndex >= deck.length) fcIndex = 0;
+  const card = deck[fcIndex];
+  const cnt = document.getElementById(`fc-counter`);
+  if (cnt) cnt.textContent = `Carte ${fcIndex + 1} / ${deck.length}`;
+  const stage = document.getElementById(`flashcard-container`);
+  if (!stage || !card) return;
+  const isHard = appState.hardFlashcards.includes(card.id);
+
+  stage.innerHTML = `
+    <div class="flashcard-stage">
+      <div>
+        <div class="row-actions" style="justify-content:space-between; margin-bottom:var(--space-sm);">
+          <span class="tag tag-navy">${card.cat === 'comptes' ? 'Comptes PCG' : 'Règle & Formule'}</span>
+          ${isHard ? '<span class="tag tag-bad">À revoir</span>' : '<span class="tag tag-good">Standard</span>'}
+        </div>
+        <p class="flashcard-q">${card.q}</p>
+      </div>
+      ${fcRevealed ? `<div class="flashcard-a">${card.a}</div>` : ``}
+      <div class="row-actions">
+        ${!fcRevealed ? `<button type="button" class="btn btn-primary" onclick="revealFlashcard()">Afficher la réponse</button>`
+          : `<button type="button" class="btn btn-secondary" onclick="markFlashcard('${card.id}', true)">À revoir bientôt</button>
+             <button type="button" class="btn btn-primary" onclick="markFlashcard('${card.id}', false)">Maîtrisée → Suivante</button>`}
+      </div>
+    </div>
+  `;
+}
+
+function revealFlashcard() {
+  fcRevealed = true;
+  renderFlashcard();
+}
+
+function markFlashcard(id, hard) {
+  const idx = appState.hardFlashcards.indexOf(id);
+  if (hard && idx === -1) appState.hardFlashcards.push(id);
+  if (!hard && idx !== -1) appState.hardFlashcards.splice(idx, 1);
+  persistState();
+  const deck = getFilteredFlashcards();
+  fcIndex = (fcIndex + 1) % deck.length;
+  fcRevealed = false;
+  renderFlashcard();
+}
+
+// ==================== INITIALISATION ====================
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(appState, saved);
+      }
+    }
+  } catch (e) {
+    // Fallback initial state
+  }
+  switchView(appState.currentView || `dashboard`);
+  renderCourses();
+  renderJournalEx();
+  renderQcmWorkspace();
+  renderErrorLog();
+  renderFlashcard();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

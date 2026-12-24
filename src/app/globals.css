@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f7f4ec;
+  --surface-low: #fffdf8;
+  --surface: #efe9da;
+  --surface-high: #e3dbc7;
+  --ink: #181c24;
+  --ink-muted: #525866;
+  --brass: #b08d57;
+  --brass-soft: #f5ecd8;
+  --border: #d9cfb8;
+  --navy: #14213d;
+  --navy-hover: #1e325c;
+  --on-navy: #f7f4ec;
+  --teal: #1f5c4b;
+  --teal-bg: #e6f2ee;
+  --amber: #8a5a19;
+  --amber-bg: #fdf2df;
+  --crimson: #9b2c2c;
+  --crimson-bg: #fbeaea;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1319;
+  --surface-low: #161b24;
+  --surface: #1d2430;
+  --surface-high: #273040;
+  --ink: #f2efe9;
+  --ink-muted: #9da6b8;
+  --brass: #d4af6a;
+  --brass-soft: #2e2617;
+  --border: #2a3342;
+  --navy: #d4af6a;
+  --navy-hover: #e3c283;
+  --on-navy: #0f1319;
+  --teal: #4fd1a5;
+  --teal-bg: #132e26;
+  --amber: #f6ad55;
+  --amber-bg: #302312;
+  --crimson: #fc8181;
+  --crimson-bg: #361919;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-title {
+  font-family: 'Georgia', 'Libre Caslon Text', 'Times New Roman', serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Accounting Journal Table */
+.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+}
+
+.journal-table th {
+  background: #14213d;
+  color: #f7f4ec;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid var(--brass);
+}
+
+[data-theme="dark"] .journal-table th {
+  background: #1f293d;
+  color: #f2efe9;
+}
+
+.journal-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.journal-table td.num,
+.journal-table th.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', 'Consolas', monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.journal-table tr.credit-row td.intitule-cell {
+  padding-left: 2rem;
+  color: var(--ink-muted);
+}
+
+/* Cards & Brass rule */
+.sorbonne-card {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--brass);
+  border-radius: 0.25rem;
+}
+
+.sorbonne-panel {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+}
+
+/* Print Styles for Fiches de Révision */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .sorbonne-card,
+  .sorbonne-panel {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .journal-table th {
+    background: #eeeeee !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+}
