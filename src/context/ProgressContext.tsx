@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import {
   ActiveExamSession,
   ErrorCategory,
@@ -43,7 +43,17 @@ interface UserProgressState {
   documentNotes: Record<string, DocumentNote>;
 }
 
-const STORAGE_KEY = 'atelier_comptable_l1_sorbonne_next_v1';
+const LEGACY_STORAGE_KEY = 'atelier_comptable_l1_sorbonne_next_v1';
+const THEME_KEY = 'atelier_comptable_theme';
+
+export interface SessionUser {
+  id: string;
+  email: string;
+  name: string;
+  role: 'admin' | 'user';
+}
+
+export type SyncStatus = 'idle' | 'saving' | 'saved' | 'error' | 'offline';
 
 const DEFAULT_STATE: UserProgressState = {
   themeMode: 'light',
@@ -65,6 +75,9 @@ const DEFAULT_STATE: UserProgressState = {
 interface ProgressContextValue {
   state: UserProgressState;
   hydrated: boolean;
+  user: SessionUser | null;
+  syncStatus: SyncStatus;
+  logout: () => Promise<void>;
   toggleThemeMode: () => void;
   toggleChapterCompleted: (chapterId: string) => void;
   recordChapterQuiz: (chapterId: string, scorePct: number) => void;
@@ -89,32 +102,118 @@ const ProgressContext = createContext<ProgressContextValue | null>(null);
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<UserProgressState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
+  const [user, setUser] = useState<SessionUser | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestState = useRef<UserProgressState>(DEFAULT_STATE);
+  const dirty = useRef(false);
 
+  // Chargement : progression propre à l’utilisateur connecté (base Postgres)
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setState((prev) => ({ ...prev, ...parsed }));
+    let cancelled = false;
+    (async () => {
+      const savedTheme = (typeof window !== 'undefined' && localStorage.getItem(THEME_KEY)) as 'light' | 'dark' | null;
+      try {
+        const res = await fetch('/api/progress', { cache: 'no-store' });
+        if (!res.ok) {
+          if (!cancelled && savedTheme) setState((prev) => ({ ...prev, themeMode: savedTheme }));
+          return;
+        }
+        const payload = (await res.json()) as {
+          user: SessionUser;
+          data: Partial<UserProgressState>;
+          exists: boolean;
+        };
+        if (cancelled) return;
+        setUser(payload.user);
+
+        let data: Partial<UserProgressState> = payload.data ?? {};
+        // Migration unique de l’ancienne progression locale (avant les comptes)
+        if (!payload.exists) {
+          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacy) {
+            try {
+              data = JSON.parse(legacy);
+              dirty.current = true;
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+        setState({ ...DEFAULT_STATE, ...data, themeMode: savedTheme ?? data.themeMode ?? 'light' });
+      } catch (err) {
+        console.error('Chargement de la progression impossible :', err);
+        if (!cancelled) setSyncStatus('offline');
+      } finally {
+        if (!cancelled) setHydrated(true);
       }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const flushSave = useCallback(async (useBeacon = false) => {
+    if (!dirty.current) return;
+    dirty.current = false;
+    const body = JSON.stringify({ data: latestState.current });
+    if (useBeacon && typeof navigator !== 'undefined' && navigator.sendBeacon) {
+      navigator.sendBeacon('/api/progress', new Blob([body], { type: 'application/json' }));
+      return;
+    }
+    setSyncStatus('saving');
+    try {
+      const res = await fetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSyncStatus('saved');
     } catch (err) {
-      console.error('Failed to load saved progress:', err);
-    } finally {
-      setHydrated(true);
+      console.error('Sauvegarde de la progression impossible :', err);
+      dirty.current = true;
+      setSyncStatus('error');
     }
   }, []);
 
+  // Sauvegarde automatique (anti-rebond 1,5 s) + application du thème
   useEffect(() => {
-    if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (err) {
-      console.error('Failed to save progress:', err);
-    }
+    latestState.current = state;
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', state.themeMode);
+      localStorage.setItem(THEME_KEY, state.themeMode);
     }
-  }, [state, hydrated]);
+    if (!hydrated || !user) return;
+    dirty.current = true;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      void flushSave();
+    }, 1500);
+  }, [state, hydrated, user, flushSave]);
+
+  // Sauvegarde immédiate à la fermeture / mise en arrière-plan de l’onglet
+  useEffect(() => {
+    if (!user) return;
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') void flushSave(true);
+    };
+    const onUnload = () => void flushSave(true);
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onUnload);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onUnload);
+    };
+  }, [user, flushSave]);
+
+  const logout = useCallback(async () => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    await flushSave();
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = '/login';
+  }, [flushSave]);
 
   const toggleThemeMode = useCallback(() => {
     setState((prev) => ({
@@ -353,6 +452,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       value={{
         state,
         hydrated,
+        user,
+        syncStatus,
+        logout,
         toggleThemeMode,
         toggleChapterCompleted,
         recordChapterQuiz,

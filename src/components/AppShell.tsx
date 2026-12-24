@@ -20,6 +20,10 @@ import {
   Sun,
   Timer,
   X,
+  LogOut,
+  Users,
+  Cloud,
+  CloudOff,
 } from 'lucide-react';
 import { useProgress } from '@/context/ProgressContext';
 
@@ -37,8 +41,16 @@ const NAV_ITEMS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { state, hydrated, toggleThemeMode } = useProgress();
+  const { state, hydrated, toggleThemeMode, user, logout, syncStatus } = useProgress();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  if (pathname === '/login' || pathname === '/register') {
+    return <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">{children}</div>;
+  }
+
+  const navItems = user?.role === 'admin'
+    ? [...NAV_ITEMS, { href: '/admin', label: 'Administration', short: 'Admin', icon: Users }]
+    : NAV_ITEMS;
 
   const activeErrorsCount = state.errors.filter((e) => !e.resolved).length;
   const examLocked = Boolean(state.activeExam) && pathname === '/partiel';
@@ -88,6 +100,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             )}
 
+            {user && (
+              <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded border border-[#b08d57]/40 bg-[#1e325c]/60 text-xs">
+                <span className="font-semibold text-[#f7f4ec] truncate max-w-[140px]" title={user.email}>
+                  {user.name}
+                </span>
+                {user.role === 'admin' && (
+                  <span className="px-1.5 py-0.5 rounded bg-[#b08d57] text-[#14213d] text-[10px] font-bold uppercase">
+                    Admin
+                  </span>
+                )}
+                <span
+                  title={
+                    syncStatus === 'saving'
+                      ? 'Enregistrement en cours...'
+                      : syncStatus === 'error' || syncStatus === 'offline'
+                      ? 'Erreur de synchronisation'
+                      : 'Progression synchronisée'
+                  }
+                  className="text-[#c9d2e3]"
+                >
+                  {syncStatus === 'error' || syncStatus === 'offline' ? (
+                    <CloudOff className="w-3.5 h-3.5 text-red-300" />
+                  ) : (
+                    <Cloud className={`w-3.5 h-3.5 ${syncStatus === 'saving' ? 'animate-pulse text-[#e6c891]' : 'text-emerald-300'}`} />
+                  )}
+                </span>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={toggleThemeMode}
@@ -122,6 +163,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             )}
 
+            {user && !examLocked && (
+              <button
+                type="button"
+                onClick={() => void logout()}
+                title="Se déconnecter"
+                aria-label="Se déconnecter"
+                className="p-2 rounded border border-[#b08d57]/60 text-[#e6c891] hover:bg-[#9b2c2c] hover:text-white hover:border-[#9b2c2c] transition cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
@@ -145,7 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <>
                 {/* Desktop Nav */}
                 <div className="hidden lg:flex items-center gap-1 overflow-x-auto">
-                  {NAV_ITEMS.map((item) => {
+                  {navItems.map((item) => {
                     const Icon = item.icon;
                     const isActive =
                       item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -174,7 +227,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {/* Mobile Nav Drawer */}
                 {mobileMenuOpen && (
                   <div className="lg:hidden py-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {NAV_ITEMS.map((item) => {
+                    {navItems.map((item) => {
                       const Icon = item.icon;
                       const isActive =
                         item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
