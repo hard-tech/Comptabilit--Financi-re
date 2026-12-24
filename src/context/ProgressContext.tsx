@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   ActiveExamSession,
   ErrorCategory,
@@ -100,74 +101,35 @@ interface ProgressContextValue {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [state, setState] = useState<UserProgressState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestState = useRef<UserProgressState>(DEFAULT_STATE);
+  const userRef = useRef<SessionUser | null>(null);
   const dirty = useRef(false);
+  const loadingRef = useRef(false);
 
-  // Chargement : progression propre à l’utilisateur connecté (base Postgres)
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const savedTheme = (typeof window !== 'undefined' && localStorage.getItem(THEME_KEY)) as 'light' | 'dark' | null;
-      try {
-        const res = await fetch('/api/progress', { cache: 'no-store' });
-        if (!res.ok) {
-          if (!cancelled && savedTheme) setState((prev) => ({ ...prev, themeMode: savedTheme }));
-          return;
-        }
-        const payload = (await res.json()) as {
-          user: SessionUser;
-          data: Partial<UserProgressState>;
-          exists: boolean;
-        };
-        if (cancelled) return;
-        setUser(payload.user);
-
-        let data: Partial<UserProgressState> = payload.data ?? {};
-        // Migration unique de l’ancienne progression locale (avant les comptes)
-        if (!payload.exists) {
-          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (legacy) {
-            try {
-              data = JSON.parse(legacy);
-              dirty.current = true;
-            } catch {
-              /* ignore */
-            }
-          }
-        }
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
-        setState({ ...DEFAULT_STATE, ...data, themeMode: savedTheme ?? data.themeMode ?? 'light' });
-      } catch (err) {
-        console.error('Chargement de la progression impossible :', err);
-        if (!cancelled) setSyncStatus('offline');
-      } finally {
-        if (!cancelled) setHydrated(true);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const flushSave = useCallback(async (useBeacon = false) => {
-    if (!dirty.current) return;
+  const flushSave = useCallback(async (useKeepalive = false) => {
+    if (!dirty.current || !userRef.current) return;
     dirty.current = false;
     const body = JSON.stringify({ data: latestState.current });
-    if (useBeacon && typeof navigator !== 'undefined' && navigator.sendBeacon) {
+
+    if (useKeepalive && typeof navigator !== 'undefined' && navigator.sendBeacon) {
       navigator.sendBeacon('/api/progress', new Blob([body], { type: 'application/json' }));
       return;
     }
+
     setSyncStatus('saving');
     try {
       const res = await fetch('/api/progress', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body,
+        keepalive: useKeepalive,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setSyncStatus('saved');
@@ -178,22 +140,116 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Sauvegarde automatique (anti-rebond 1,5 s) + application du thème
+  // Mutation helper: updates state, latestState ref, and schedules immediate DB sync synchronously
+  const updateState = useCallback(
+    (updater: (prev: UserProgressState) => UserProgressState) => {
+      setState((prev) => {
+        const next = updater(prev);
+        latestState.current = next;
+        if (userRef.current) {
+          dirty.current = true;
+          if (saveTimer.current) clearTimeout(saveTimer.current);
+          saveTimer.current = setTimeout(() => {
+            void flushSave(false);
+          }, 200);
+        }
+        return next;
+      });
+    },
+    [flushSave]
+  );
+
+  // Load progress whenever user is not yet loaded and we are on a protected route
   useEffect(() => {
-    latestState.current = state;
+    const isAuthPage = pathname === '/login' || pathname === '/register';
+    if (isAuthPage || userRef.current || loadingRef.current) {
+      if (isAuthPage && !hydrated) {
+        const savedTheme =
+          (typeof window !== 'undefined' && (localStorage.getItem(THEME_KEY) as 'light' | 'dark' | null)) ||
+          'light';
+        setState((prev) => ({ ...prev, themeMode: savedTheme }));
+        setHydrated(true);
+      }
+      return;
+    }
+
+    let cancelled = false;
+    loadingRef.current = true;
+
+    (async () => {
+      const savedTheme =
+        typeof window !== 'undefined' ? (localStorage.getItem(THEME_KEY) as 'light' | 'dark' | null) : null;
+      try {
+        const res = await fetch('/api/progress', { cache: 'no-store' });
+        if (!res.ok) {
+          if (!cancelled && savedTheme) {
+            setState((prev) => ({ ...prev, themeMode: savedTheme }));
+          }
+          return;
+        }
+        const payload = (await res.json()) as {
+          user: SessionUser;
+          data: Partial<UserProgressState>;
+          exists: boolean;
+        };
+        if (cancelled) return;
+
+        userRef.current = payload.user;
+        setUser(payload.user);
+
+        let data: Partial<UserProgressState> = payload.data ?? {};
+        let shouldMigrate = false;
+        if (!payload.exists && typeof window !== 'undefined') {
+          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacy) {
+            try {
+              data = JSON.parse(legacy);
+              shouldMigrate = true;
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        }
+
+        const merged: UserProgressState = {
+          ...DEFAULT_STATE,
+          ...data,
+          themeMode: savedTheme ?? data.themeMode ?? 'light',
+        };
+        latestState.current = merged;
+        setState(merged);
+        setSyncStatus('saved');
+
+        if (shouldMigrate) {
+          dirty.current = true;
+          void flushSave(false);
+        }
+      } catch (err) {
+        console.error('Chargement de la progression impossible :', err);
+        if (!cancelled) setSyncStatus('offline');
+      } finally {
+        loadingRef.current = false;
+        if (!cancelled) setHydrated(true);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, hydrated, flushSave]);
+
+  // Apply theme attribute
+  useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', state.themeMode);
       localStorage.setItem(THEME_KEY, state.themeMode);
     }
-    if (!hydrated || !user) return;
-    dirty.current = true;
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => {
-      void flushSave();
-    }, 1500);
-  }, [state, hydrated, user, flushSave]);
+  }, [state.themeMode]);
 
-  // Sauvegarde immédiate à la fermeture / mise en arrière-plan de l’onglet
+  // Flush immediately on tab hide / page unload
   useEffect(() => {
     if (!user) return;
     const onHide = () => {
@@ -210,142 +266,164 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(async () => {
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    await flushSave();
+    await flushSave(false);
+    userRef.current = null;
+    setUser(null);
     await fetch('/api/auth/logout', { method: 'POST' });
     window.location.href = '/login';
   }, [flushSave]);
 
   const toggleThemeMode = useCallback(() => {
-    setState((prev) => ({
+    updateState((prev) => ({
       ...prev,
       themeMode: prev.themeMode === 'light' ? 'dark' : 'light',
     }));
-  }, []);
+  }, [updateState]);
 
-  const toggleChapterCompleted = useCallback((chapterId: string) => {
-    setState((prev) => {
-      const exists = prev.completedChapters.includes(chapterId);
-      return {
+  const toggleChapterCompleted = useCallback(
+    (chapterId: string) => {
+      updateState((prev) => {
+        const exists = prev.completedChapters.includes(chapterId);
+        return {
+          ...prev,
+          completedChapters: exists
+            ? prev.completedChapters.filter((id) => id !== chapterId)
+            : [...prev.completedChapters, chapterId],
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const recordChapterQuiz = useCallback(
+    (chapterId: string, scorePct: number) => {
+      updateState((prev) => ({
         ...prev,
-        completedChapters: exists
-          ? prev.completedChapters.filter((id) => id !== chapterId)
-          : [...prev.completedChapters, chapterId],
-      };
-    });
-  }, []);
-
-  const recordChapterQuiz = useCallback((chapterId: string, scorePct: number) => {
-    setState((prev) => ({
-      ...prev,
-      chapterQuizScores: {
-        ...prev.chapterQuizScores,
-        [chapterId]: Math.max(prev.chapterQuizScores[chapterId] ?? 0, scorePct),
-      },
-    }));
-  }, []);
-
-  const recordQcmAttempt = useCallback((questionId: string, theme: ExamTheme, isCorrect: boolean) => {
-    setState((prev) => {
-      const existing = prev.qcmHistory[questionId];
-      const nextRecord: QcmAttemptRecord = {
-        questionId,
-        theme,
-        attempts: (existing?.attempts ?? 0) + 1,
-        correctCount: (existing?.correctCount ?? 0) + (isCorrect ? 1 : 0),
-        lastCorrect: isCorrect,
-        lastAttemptAt: new Date().toISOString(),
-      };
-      // If answered correctly and existed in errors, mark resolved
-      const updatedErrors = isCorrect
-        ? prev.errors.map((e) => (e.questionId === questionId ? { ...e, resolved: true } : e))
-        : prev.errors;
-
-      return {
-        ...prev,
-        qcmHistory: {
-          ...prev.qcmHistory,
-          [questionId]: nextRecord,
+        chapterQuizScores: {
+          ...prev.chapterQuizScores,
+          [chapterId]: Math.max(prev.chapterQuizScores[chapterId] ?? 0, scorePct),
         },
-        errors: updatedErrors,
-      };
-    });
-  }, []);
+      }));
+    },
+    [updateState]
+  );
 
-  const recordExerciseSuccess = useCallback((level: number) => {
-    setState((prev) => ({
-      ...prev,
-      exercisesSolved: prev.exercisesSolved + 1,
-      exercisesByLevel: {
-        ...prev.exercisesByLevel,
-        [level]: (prev.exercisesByLevel[level] ?? 0) + 1,
-      },
-    }));
-  }, []);
+  const recordQcmAttempt = useCallback(
+    (questionId: string, theme: ExamTheme, isCorrect: boolean) => {
+      updateState((prev) => {
+        const existing = prev.qcmHistory[questionId];
+        const nextRecord: QcmAttemptRecord = {
+          questionId,
+          theme,
+          attempts: (existing?.attempts ?? 0) + 1,
+          correctCount: (existing?.correctCount ?? 0) + (isCorrect ? 1 : 0),
+          lastCorrect: isCorrect,
+          lastAttemptAt: new Date().toISOString(),
+        };
+        const updatedErrors = isCorrect
+          ? prev.errors.map((e) => (e.questionId === questionId ? { ...e, resolved: true } : e))
+          : prev.errors;
 
-  const recordMentalCalcResult = useCallback((isCorrect: boolean) => {
-    setState((prev) => ({
-      ...prev,
-      mentalCalcsSolved: isCorrect ? prev.mentalCalcsSolved + 1 : prev.mentalCalcsSolved,
-      mentalCalcStreak: isCorrect ? prev.mentalCalcStreak + 1 : 0,
-    }));
-  }, []);
-
-  const reviewFlashcard = useCallback((cardId: string, quality: 'again' | 'hard' | 'good' | 'easy') => {
-    setState((prev) => {
-      const cur = prev.flashcardsSrs[cardId] ?? {
-        box: 1 as const,
-        nextReviewAt: 0,
-        reviewCount: 0,
-        lapses: 0,
-      };
-      let nextBox: 1 | 2 | 3 | 4 | 5 = cur.box;
-      let delayMinutes = 5;
-
-      if (quality === 'again') {
-        nextBox = 1;
-        delayMinutes = 2;
-      } else if (quality === 'hard') {
-        nextBox = Math.max(1, cur.box) as 1 | 2 | 3 | 4 | 5;
-        delayMinutes = 30;
-      } else if (quality === 'good') {
-        nextBox = Math.min(5, cur.box + 1) as 1 | 2 | 3 | 4 | 5;
-        const intervals = [0, 60, 720, 2880, 7200, 20160]; // 1h, 12h, 2d, 5d, 14d
-        delayMinutes = intervals[nextBox];
-      } else {
-        nextBox = Math.min(5, cur.box + 2) as 1 | 2 | 3 | 4 | 5;
-        delayMinutes = 10080; // 7d
-      }
-
-      return {
-        ...prev,
-        flashcardsSrs: {
-          ...prev.flashcardsSrs,
-          [cardId]: {
-            box: nextBox,
-            nextReviewAt: Date.now() + delayMinutes * 60 * 1000,
-            reviewCount: cur.reviewCount + 1,
-            lapses: quality === 'again' ? cur.lapses + 1 : cur.lapses,
+        return {
+          ...prev,
+          qcmHistory: {
+            ...prev.qcmHistory,
+            [questionId]: nextRecord,
           },
-        },
-      };
-    });
-  }, []);
+          errors: updatedErrors,
+        };
+      });
+    },
+    [updateState]
+  );
 
-  const toggleMasteredAccount = useCallback((code: string) => {
-    setState((prev) => {
-      const exists = prev.masteredAccounts.includes(code);
-      return {
+  const recordExerciseSuccess = useCallback(
+    (level: number) => {
+      updateState((prev) => ({
         ...prev,
-        masteredAccounts: exists
-          ? prev.masteredAccounts.filter((c) => c !== code)
-          : [...prev.masteredAccounts, code],
-      };
-    });
-  }, []);
+        exercisesSolved: prev.exercisesSolved + 1,
+        exercisesByLevel: {
+          ...prev.exercisesByLevel,
+          [level]: (prev.exercisesByLevel[level] ?? 0) + 1,
+        },
+      }));
+    },
+    [updateState]
+  );
+
+  const recordMentalCalcResult = useCallback(
+    (isCorrect: boolean) => {
+      updateState((prev) => ({
+        ...prev,
+        mentalCalcsSolved: isCorrect ? prev.mentalCalcsSolved + 1 : prev.mentalCalcsSolved,
+        mentalCalcStreak: isCorrect ? prev.mentalCalcStreak + 1 : 0,
+      }));
+    },
+    [updateState]
+  );
+
+  const reviewFlashcard = useCallback(
+    (cardId: string, quality: 'again' | 'hard' | 'good' | 'easy') => {
+      updateState((prev) => {
+        const cur = prev.flashcardsSrs[cardId] ?? {
+          box: 1 as const,
+          nextReviewAt: 0,
+          reviewCount: 0,
+          lapses: 0,
+        };
+        let nextBox: 1 | 2 | 3 | 4 | 5 = cur.box;
+        let delayMinutes = 5;
+
+        if (quality === 'again') {
+          nextBox = 1;
+          delayMinutes = 2;
+        } else if (quality === 'hard') {
+          nextBox = Math.max(1, cur.box) as 1 | 2 | 3 | 4 | 5;
+          delayMinutes = 30;
+        } else if (quality === 'good') {
+          nextBox = Math.min(5, cur.box + 1) as 1 | 2 | 3 | 4 | 5;
+          const intervals = [0, 60, 720, 2880, 7200, 20160];
+          delayMinutes = intervals[nextBox];
+        } else {
+          nextBox = Math.min(5, cur.box + 2) as 1 | 2 | 3 | 4 | 5;
+          delayMinutes = 10080;
+        }
+
+        return {
+          ...prev,
+          flashcardsSrs: {
+            ...prev.flashcardsSrs,
+            [cardId]: {
+              box: nextBox,
+              nextReviewAt: Date.now() + delayMinutes * 60 * 1000,
+              reviewCount: cur.reviewCount + 1,
+              lapses: quality === 'again' ? cur.lapses + 1 : cur.lapses,
+            },
+          },
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const toggleMasteredAccount = useCallback(
+    (code: string) => {
+      updateState((prev) => {
+        const exists = prev.masteredAccounts.includes(code);
+        return {
+          ...prev,
+          masteredAccounts: exists
+            ? prev.masteredAccounts.filter((c) => c !== code)
+            : [...prev.masteredAccounts, code],
+        };
+      });
+    },
+    [updateState]
+  );
 
   const logError = useCallback(
     (entry: Omit<ErrorRecord, 'id' | 'count' | 'lastFailedAt' | 'resolved'>) => {
-      setState((prev) => {
+      updateState((prev) => {
         const existingIdx = prev.errors.findIndex(
           (e) => e.questionId === entry.questionId && e.sourceType === entry.sourceType
         );
@@ -372,44 +450,56 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         return { ...prev, errors: [newError, ...prev.errors] };
       });
     },
-    []
+    [updateState]
   );
 
-  const updateErrorCategory = useCallback((errorId: string, category: ErrorCategory) => {
-    setState((prev) => ({
-      ...prev,
-      errors: prev.errors.map((e) => (e.id === errorId || e.questionId === errorId ? { ...e, category } : e)),
-    }));
-  }, []);
+  const updateErrorCategory = useCallback(
+    (errorId: string, category: ErrorCategory) => {
+      updateState((prev) => ({
+        ...prev,
+        errors: prev.errors.map((e) => (e.id === errorId || e.questionId === errorId ? { ...e, category } : e)),
+      }));
+    },
+    [updateState]
+  );
 
-  const markErrorResolved = useCallback((errorId: string, resolved = true) => {
-    setState((prev) => ({
-      ...prev,
-      errors: prev.errors.map((e) => (e.id === errorId ? { ...e, resolved } : e)),
-    }));
-  }, []);
+  const markErrorResolved = useCallback(
+    (errorId: string, resolved = true) => {
+      updateState((prev) => ({
+        ...prev,
+        errors: prev.errors.map((e) => (e.id === errorId ? { ...e, resolved } : e)),
+      }));
+    },
+    [updateState]
+  );
 
-  const saveActiveExam = useCallback((session: ActiveExamSession | null) => {
-    setState((prev) => ({ ...prev, activeExam: session }));
-  }, []);
+  const saveActiveExam = useCallback(
+    (session: ActiveExamSession | null) => {
+      updateState((prev) => ({ ...prev, activeExam: session }));
+    },
+    [updateState]
+  );
 
-  const recordMockExam = useCallback((result: Omit<MockExamResult, 'id' | 'date'>): MockExamResult => {
-    const fullResult: MockExamResult = {
-      ...result,
-      id: `exam_${Date.now()}`,
-      date: new Date().toISOString(),
-    };
-    setState((prev) => ({
-      ...prev,
-      mockExams: [fullResult, ...prev.mockExams],
-      activeExam: null,
-    }));
-    return fullResult;
-  }, []);
+  const recordMockExam = useCallback(
+    (result: Omit<MockExamResult, 'id' | 'date'>): MockExamResult => {
+      const fullResult: MockExamResult = {
+        ...result,
+        id: `exam_${Date.now()}`,
+        date: new Date().toISOString(),
+      };
+      updateState((prev) => ({
+        ...prev,
+        mockExams: [fullResult, ...prev.mockExams],
+        activeExam: null,
+      }));
+      return fullResult;
+    },
+    [updateState]
+  );
 
   const saveDocumentNote = useCallback(
     (docPath: string, note: string, priority: DocumentNote['priority']) => {
-      setState((prev) => ({
+      updateState((prev) => ({
         ...prev,
         documentNotes: {
           ...prev.documentNotes,
@@ -422,30 +512,33 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         },
       }));
     },
-    []
+    [updateState]
   );
 
   const exportProgressJson = useCallback(() => {
     return JSON.stringify(state, null, 2);
   }, [state]);
 
-  const importProgressJson = useCallback((raw: string): boolean => {
-    try {
-      const parsed = JSON.parse(raw);
-      if (typeof parsed !== 'object' || parsed === null) return false;
-      setState((prev) => ({ ...prev, ...parsed }));
-      return true;
-    } catch {
-      return false;
-    }
-  }, []);
+  const importProgressJson = useCallback(
+    (raw: string): boolean => {
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed !== 'object' || parsed === null) return false;
+        updateState((prev) => ({ ...prev, ...parsed }));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [updateState]
+  );
 
   const resetAllProgress = useCallback(() => {
-    setState((prev) => ({
+    updateState((prev) => ({
       ...DEFAULT_STATE,
       themeMode: prev.themeMode,
     }));
-  }, []);
+  }, [updateState]);
 
   return (
     <ProgressContext.Provider

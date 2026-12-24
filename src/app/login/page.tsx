@@ -41,8 +41,7 @@ function LoginForm() {
         setLoading(false);
         return;
       }
-      router.push(nextUrl);
-      router.refresh();
+      window.location.assign(nextUrl);
     } catch {
       setError('Erreur réseau.');
       setLoading(false);

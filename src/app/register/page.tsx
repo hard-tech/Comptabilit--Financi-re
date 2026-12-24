@@ -76,8 +76,7 @@ function RegisterForm() {
         setLoading(false);
         return;
       }
-      router.push('/');
-      router.refresh();
+      window.location.assign('/');
     } catch {
       setError('Erreur réseau.');
       setLoading(false);

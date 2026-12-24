@@ -1,22 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSql } from '@/lib/db';
+import { ensureSchema, getSql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
+
+export const dynamic = 'force-dynamic';
 
 const MAX_BYTES = 2_000_000;
 
 export async function GET() {
   const auth = await requireUser();
   if ('error' in auth) return auth.error;
+  await ensureSchema();
   const sql = getSql();
   const rows = await sql`SELECT data, updated_at FROM progress WHERE user_id = ${auth.user.id} LIMIT 1`;
   const row = rows[0];
   const data = (row?.data ?? {}) as Record<string, unknown>;
-  return NextResponse.json({
-    user: auth.user,
-    data,
-    exists: Boolean(row) && Object.keys(data).length > 0,
-    updatedAt: row?.updated_at ?? null,
-  });
+  return NextResponse.json(
+    {
+      user: auth.user,
+      data,
+      exists: Boolean(row) && Object.keys(data).length > 0,
+      updatedAt: row?.updated_at ?? null,
+    },
+    {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+      },
+    }
+  );
 }
 
 async function save(req: NextRequest) {
@@ -36,6 +46,7 @@ async function save(req: NextRequest) {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
     return NextResponse.json({ error: 'Format de progression invalide.' }, { status: 400 });
   }
+  await ensureSchema();
   const sql = getSql();
   const json = JSON.stringify(data);
   await sql`
@@ -46,4 +57,4 @@ async function save(req: NextRequest) {
 }
 
 export const PUT = save;
-export const POST = save; // utilisé par navigator.sendBeacon à la fermeture de l’onglet
+export const POST = save;
